@@ -33,7 +33,7 @@ export const categories: Category[] = [
   { id:'team',business:'hall',title:'企业文化与员工关怀',short:'员工关怀',intro:'记录每一份投入，也看见团队里的每一个人。',audience:'企业人力资源部门、工会、品牌文化部门',image:6,themes:['我的职场成长影像','我们团队的专属记忆'] },
   { id:'campus',business:'hall',title:'校园与社群纪念',short:'校园纪念',intro:'让一起走过的日子，有值得珍藏的影像。',audience:'学校、教育机构、社群及相关组织',image:7,themes:['我的毕业纪念影像','我们的校园记忆'] },
   { id:'person',business:'bespoke',title:'人物故事',short:'人物故事',intro:'那些经历、选择与热爱，值得被认真讲述。',audience:'企业品牌、文化与人力资源团队，人物所属机构',image:8,themes:[] },
-  { id:'family',business:'bespoke',title:'家庭记忆',short:'家庭记忆',intro:'把家人之间的爱，与共同走过的时间留在影像里。',audience:'工会、员工关怀团队及家庭服务机构',image:9,themes:[] },
+  { id:'family',business:'bespoke',title:'家庭或群体记忆',short:'家庭与群体',intro:'把家人之间的爱，与共同走过的时间留在影像里。',audience:'工会、员工关怀团队及家庭服务机构',image:9,themes:[] },
   { id:'enterprise',business:'bespoke',title:'企业故事',short:'企业故事',intro:'从一个起点到一段历程，讲述企业自己的故事。',audience:'希望呈现发展历程、品牌精神与项目成果的企业',image:10,themes:[] },
   { id:'city',business:'bespoke',title:'城市与历史',short:'城市与历史',intro:'让城市的记忆，在今天继续被看见。',audience:'关注城市记忆、地方文化、历史叙事与文化传承的机构',image:11,themes:[] },
 ];
@@ -64,7 +64,7 @@ export const themes:ThemeRecord[] = [
 ].map(theme=>({...theme,image:themeImages[theme.id],caseIds:[],status:'example'}));
 export const cases:CaseRecord[]=[];
 export const publishedWorks:PublishedWork[]=[];
-export const businessName = (b: Business) => b === 'hall' ? 'AI影像馆' : '高定AI影像';
+export const businessName = (b: Business) => b === 'hall' ? 'AI影像馆' : 'AI高定影像';
 export const businessProfiles:Record<Business,{positioning:string;advantages:string[];highlights:Highlight[]}>={
  hall:{
   positioning:'选择单人主题，自行配置属于你的影像内容。',

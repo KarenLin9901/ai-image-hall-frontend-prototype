@@ -22,6 +22,10 @@ import "./app/scenario-plans.css";
 import "./app/brand-mobile-story.css";
 import "./app/soft-ui.css";
 import "./app/soft-scenarios.css";
+import "./app/product-journey.css";
+import "./app/case-story.css";
+import "./app/case-experience.css";
+import "./app/my-space.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

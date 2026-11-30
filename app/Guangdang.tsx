@@ -3,23 +3,28 @@ import { asset, reference, categories, categoryById, businessName, illustrativeW
 import { safeRoute, isPublishedAndAuthorized } from './guangdang-guards';
 import { EditorialHome, EditorialProduct, EditorialScenario } from './MobileEditorial';
 import { editorialPlans } from './mobile-editorial-data';
+import CaseStory from './CaseStory';
+import CaseExperience, { createCaseDraft, releaseCaseDrafts, type CaseDraft } from './CaseExperience';
+import { getCaseStudy, hallCaseIds } from './case-studies';
 import SolutionGallery from './SolutionGallery';
+import MySpace, { type InquiryDraft } from './MySpace';
+import { readSavedCases, writeSavedCases, toggleSavedCase } from './my-space-state';
 import { experienceReturnFor, experiencePathFor, normalizeExperienceReturn, normalizeExperienceRoute } from './experience-navigation';
 import ExperienceCenter, { createExperienceMemory, releaseExperienceMemory } from './ExperienceCenter';
 
 type ThemeDraft={step:number;choices:string[];photo:string;authorized:boolean};
 type ProductSection='experience'|'introduction'|'applications'|'benefits'|'pricing';
 type ProductView={section:ProductSection;filter:string;scroll:Record<string,number>};
-type InquiryDraft={direction:string;description:string;organization:string;timing:string;scope:string;name:string;contact:string};
 type BrowsingMemory={solutionViews:Record<string,{scroll:number}>;carouselIndices:Record<Business,number>;productViews:Record<Business,ProductView>;draft:{themeId:string;value:ThemeDraft}|null;inquiryDrafts:Record<string,InquiryDraft>;sampleViews:Record<string,{open:boolean;scroll:number;filter:string}>;configurationReturns:Record<string,{to:string;label:string}>};
-type InquirySource='product'|'application'|'theme'|'samples'|'chooser'|'solutions'|'experience';
-type InquiryOptions={source?:InquirySource;section?:ProductSection;direction?:string;theme?:string;origin?:string;filter?:string;experienceReturn?:string};
+type InquirySource='mine'|'product'|'application'|'theme'|'samples'|'chooser'|'solutions'|'experience';
+type InquiryOptions={source?:InquirySource;section?:ProductSection;direction?:string;theme?:string;origin?:string;filter?:string;tab?:string;experienceReturn?:string};
 function inquiryPath(business:Business,options:InquiryOptions={}){
  const params=new URLSearchParams({product:business,source:options.source||'product'});
  if(options.section)params.set('section',options.section);
  if(options.direction)params.set('direction',options.direction);
  if(options.theme)params.set('theme',options.theme);
  if(options.source==='experience'){const target=normalizeExperienceRoute(options.experienceReturn||null);if(target)params.set('experienceReturn',target);}
+ if(options.origin==='mine'){params.set('origin','mine');params.set('tab',options.tab==='experience'?'experience':'saved');}
  if(options.origin==='solutions'){params.set('origin','solutions');if(options.filter==='hall'||options.filter==='bespoke')params.set('filter',options.filter);}
  return '/cooperate?'+params.toString();
 }
@@ -37,13 +42,13 @@ function inquiryContext(route:string){
  const direction=category||(theme?categoryById.get(theme.categoryId):undefined);
  const requestedSection=params.get('section');
  const section:ProductSection=requestedSection==='introduction'||requestedSection==='applications'||requestedSection==='pricing'||requestedSection==='benefits'||requestedSection==='experience'?requestedSection:'introduction';
- const source:InquirySource=params.get('source')==='experience'&&experienceRoute?'experience':params.get('source')==='solutions'&&requestedBusiness?'solutions':params.get('source')==='chooser'?'chooser':params.get('source')==='samples'&&business?'samples':params.get('source')==='theme'&&theme?'theme':params.get('source')==='application'&&direction?'application':params.has('source')||!direction?'product':'application';
- const origin=params.get('origin')==='solutions'?'solutions':'';
+ const source:InquirySource=params.get('source')==='mine'?'mine':params.get('source')==='experience'&&experienceRoute?'experience':params.get('source')==='solutions'&&requestedBusiness?'solutions':params.get('source')==='chooser'?'chooser':params.get('source')==='samples'&&business?'samples':params.get('source')==='theme'&&theme?'theme':params.get('source')==='application'&&direction?'application':params.has('source')||!direction?'product':'application';
+ const origin=params.get('origin')==='solutions'?'solutions':params.get('origin')==='mine'?'mine':'';
  const filter=params.get('filter');
- const originQuery=origin?'?from=solutions'+(filter==='hall'||filter==='bespoke'?'&filter='+filter:''):'';
- const returnTo=source==='experience'&&experienceRoute?experienceRoute:source==='solutions'&&business?'/works?product='+business:source==='chooser'?'/cooperate':source==='samples'&&business?'/samples/'+business+(direction?'?category='+direction.id:''):source==='theme'&&theme?experiencePath(theme.categoryId,theme.id):source==='application'&&direction?'/category/'+direction.id+originQuery:business?'/'+business+'?section='+section+(requestedSection===section?'&restore=1':''):'/';
- const returnLabel=source==='experience'?'返回体验演示':source==='solutions'?(business==='hall'?'返回活动方案':'返回定制方案'):source==='chooser'?'返回合作需求':source==='samples'?'返回样片专区':source==='theme'?'返回主题配置':source==='application'?'返回方案详情':business?'返回'+businessName(business):'返回首页';
- const plan=(source==='application'||source==='experience')&&direction&&!theme?editorialPlans[direction.id]:undefined;
+ const originQuery=origin==='mine'?'?from=mine&tab='+(params.get('tab')==='experience'?'experience':'saved'):origin==='solutions'?'?from=solutions'+(filter==='hall'||filter==='bespoke'?'&filter='+filter:''):'';
+ const returnTo=source==='mine'?'/mine?tab=requests':source==='experience'&&experienceRoute?experienceRoute:source==='solutions'&&business?'/works?product='+business:source==='chooser'?'/cooperate':source==='samples'&&business?'/samples/'+business+(direction?'?category='+direction.id:''):source==='theme'&&theme?experiencePath(theme.categoryId,theme.id):source==='application'&&direction?'/category/'+direction.id+originQuery+(section==='experience'?(originQuery?'&':'?')+'section=experience':''):business?'/'+business+'?section='+section+(requestedSection===section?'&restore=1':''):'/';
+ const returnLabel=source==='mine'?'返回我的需求':source==='experience'?'返回体验演示':source==='solutions'?(business==='hall'?'返回活动方案':'返回定制方案'):source==='chooser'?'返回合作需求':source==='samples'?'返回样片专区':source==='theme'?'返回主题配置':source==='application'?(section==='experience'?'返回主题体验':'返回案例详情'):business?'返回'+businessName(business):'返回首页';
+ const plan=(source==='application'||source==='experience'||source==='mine')&&direction&&!theme?getCaseStudy(direction.id):undefined;
  return {business,direction,theme,plan,section,source,returnTo,returnLabel,key:[business||'all',direction?.id||'',theme?.id||''].join(':')};
 }
 type IconName = 'home'|'works'|'cooperate'|'mine'|'arrow'|'back'|'close'|'play'|'pause'|'check'|'spark'|'copy'|'image'|'sun'|'moon';
@@ -60,13 +65,15 @@ function Icon({name,size=22}:{name:IconName;size?:number}) {
  };
  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
 }
-function Picture({src,alt,className='',eager=false}:{src:string;alt:string;className?:string;eager?:boolean}) {
- return <PictureState key={src} src={src} alt={alt} className={className} eager={eager}/>;
+function Picture({src,alt,className='',eager=false,sizes}:{src:string;alt:string;className?:string;eager?:boolean;sizes?:string}) {
+ return <PictureState key={src} src={src} alt={alt} className={className} eager={eager} sizes={sizes}/>;
 }
-function PictureState({src,alt,className,eager}:{src:string;alt:string;className:string;eager:boolean}) {
+function PictureState({src,alt,className,eager,sizes}:{src:string;alt:string;className:string;eager:boolean;sizes?:string}) {
  const [failed,setFailed]=useState(false);
  const [loaded,setLoaded]=useState(false);
- return failed ? <div className={`image-fallback ${className}`} role="img" aria-label={`${alt}，图片暂时无法加载`}><Icon name="image"/><span>图片暂时无法加载</span></div> : <><img className={className} src={src} srcSet={src.endsWith('-1920.webp')?`${src.replace('-1920.webp','-800.webp')} 1x, ${src} 2.4x`:undefined} alt={alt} aria-busy={!loaded} loading={eager?'eager':'lazy'} onLoad={()=>setLoaded(true)} onError={()=>setFailed(true)}/>{!loaded?<span className="picture-loading" role="status">图片加载中</span>:null}</>;
+ const small=src.replace('-1920.webp','-800.webp');
+ const srcSet=small===src ? undefined : sizes ? `${small} 800w, ${src} 1920w` : `${small} 1x, ${src} 2.4x`;
+ return failed ? <div className={`image-fallback ${className}`} role="img" aria-label={`${alt}，图片暂时无法加载`}><Icon name="image"/><span>图片暂时无法加载</span></div> : <><img className={className} src={src} srcSet={srcSet} sizes={sizes} alt={alt} aria-busy={!loaded} loading={eager?'eager':'lazy'} onLoad={()=>setLoaded(true)} onError={()=>setFailed(true)}/>{!loaded?<span className="picture-loading" role="status">图片加载中</span>:null}</>;
 }
 function MediaDisplay({media}:{media:Media}){
  const [failed,setFailed]=useState(false);
@@ -110,7 +117,12 @@ function Catalogue({business,memory,route}:{business:Business;memory:BrowsingMem
   window.addEventListener('scroll',save,{passive:true});
   const frame=requestAnimationFrame(()=>{
    const target=section==='applications'?'scenes':section==='experience'?'try':section==='pricing'?'pricing':section==='benefits'?'benefits':'';
-   if(restore&&(view.scroll.current||0)>0)window.scrollTo({top:view.scroll.current,behavior:'instant'});
+   const caseId = new URLSearchParams(route.split('?')[1]).get('case') || history.state?.selectedScene;
+   const card = categoryById.get(caseId)?.business === business ? document.getElementById('scene-card-' + caseId) : null;
+   if(card) {
+    card.scrollIntoView({block:'center',behavior:'instant'});
+    card.focus({preventScroll:true});
+   } else if(restore&&(view.scroll.current||0)>0)window.scrollTo({top:view.scroll.current,behavior:'instant'});
    else if(target)document.getElementById(business+'-'+target)?.scrollIntoView({block:'start'});
    release=requestAnimationFrame(()=>{restoring=false;});
   });
@@ -120,7 +132,7 @@ function Catalogue({business,memory,route}:{business:Business;memory:BrowsingMem
   let frame=0;
   const update=()=>{
    frame=0;
-   const navigationBottom=document.querySelector('.editorial-index')?.getBoundingClientRect().bottom||0;
+   const navigationBottom=document.querySelector('.journey-product-nav')?.getBoundingClientRect().bottom||0;
    let selected='overview';
    for(const target of document.querySelectorAll<HTMLElement>('[data-nav-section]')){
     const id=target.dataset.navSection||'overview';
@@ -135,7 +147,7 @@ function Catalogue({business,memory,route}:{business:Business;memory:BrowsingMem
   return()=>{window.removeEventListener('scroll',scroll);cancelAnimationFrame(frame);};
  },[business]);
  function scrollTo(id:string){const target=document.getElementById(business+'-'+id);target?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches||document.body.classList.contains('motion-paused')?'instant':'smooth'});target?.focus({preventScroll:true});}
- return <EditorialProduct business={business} Image={Picture} activeSection={activeSection} onSection={scrollTo} onSceneVisit={()=>{view.scroll.applications=window.scrollY;}} inquiryTo={inquiryPath(business,{section:activeSection==='scenes'?'applications':activeSection==='benefits'?'benefits':activeSection==='pricing'?'pricing':activeSection==='try'?'experience':'introduction'})}/>;
+ return <EditorialProduct business={business} Image={Picture} activeSection={activeSection} onSection={scrollTo} onSceneVisit={id=>{view.scroll.applications=window.scrollY;history.replaceState({...history.state,selectedScene:id},'');}} inquiryTo={inquiryPath(business,{section:activeSection==='scenes'?'applications':activeSection==='benefits'?'benefits':activeSection==='pricing'?'pricing':activeSection==='try'?'experience':'introduction'})}/>;
 }
 
 function Samples({business,memory,route}:{business:Business;memory:BrowsingMemory;route:string}){
@@ -156,14 +168,22 @@ function Samples({business,memory,route}:{business:Business;memory:BrowsingMemor
   {works.length?<div className="sample-grid">{works.map(work=><article className="sample-card" key={work.id}><div className="sample-card-media"><MediaDisplay media={work.media}/></div><div className="sample-card-copy"><h2>{work.title}</h2><LinkButton to={inquiryPath(business,{source:'samples',direction:work.categoryId})} className="button secondary">{business==='bespoke'?'咨询同类创作':'整理合作需求'}</LinkButton></div></article>)}</div>:<div className="samples-pending"><Picture src={reference(selectedCategory?.image||(business==='hall'?2:3))} alt="样片创作方向参考图"/><div><span className="status-tag">待上架</span><h2>正式样片待上架</h2><p>当前图片是创作方向参考，可先浏览方案。</p><div className="action-row"><LinkButton to={selectedCategory?'/category/'+selectedCategory.id:'/'+business+'?section=applications'} className="button secondary">查看应用方案</LinkButton><LinkButton to={inquiryPath(business,{source:'samples',direction:selectedCategory?.id})}>{business==='bespoke'?'咨询定制':'整理合作需求'}</LinkButton></div></div></div>}
  </section>;
 }
-function Detail({category:c,themeIndex,route}:{category:Category;themeIndex?:number;route:string}){
+function Detail({category:c,themeIndex,route,caseDraft,onCaseChange,saved=false,onSave}:{category:Category;themeIndex?:number;route:string;caseDraft?:CaseDraft;onCaseChange?:(next:CaseDraft)=>void;saved?:boolean;onSave?:()=>void}){
+ useLayoutEffect(()=>{if(new URLSearchParams(route.split('?')[1]||'').get('section')!=='experience')return;const frame=requestAnimationFrame(()=>document.querySelector('.case-story-experience')?.scrollIntoView({block:'start'}));return()=>cancelAnimationFrame(frame);},[route]);
  const detailParams=new URLSearchParams(route.split('?')[1]||'');
  const theme=themeIndex===undefined?undefined:c.themes[themeIndex];const isHall=c.business==='hall';
  const application=businessApplications[c.business].find(item=>item.categoryId===c.id)!;
  const example=scenarioExamples[c.id];
  const relevantThemes=themeConfigurations.filter(item=>item.categoryId===c.id&&(themeIndex===undefined||item.id===c.id+'-'+themeIndex));
  const relatedCases=cases.filter(item=>item.categoryId===c.id&&isPublishedAndAuthorized(item)&&(themeIndex===undefined||item.themeId===c.id+'-'+themeIndex));
- if(themeIndex===undefined)return <EditorialScenario categoryId={c.id} experienceTo={'#'+experiencePathFor('template',route)} Image={Picture} inquiryTo={inquiryPath(c.business,{source:'application',direction:c.id,origin:detailParams.get('from')||'',filter:detailParams.get('filter')||''})} relatedContent={relatedCases.length?<section className="real-case-section"><h2>精品样品</h2>{relatedCases.map(item=><article key={item.id}><h3>{item.title}</h3>{item.media.map((media,index)=><MediaDisplay key={item.id+'-'+index} media={media}/>)}</article>)}</section>:null}/>;
+ const study=getCaseStudy(c.id);
+ if(themeIndex===undefined && study) {
+  const source:InquiryOptions = {source:'application', direction:c.id, origin:detailParams.get('from') || '', filter:detailParams.get('filter') || '', tab:detailParams.get('tab') || ''};
+  return <CaseStory caseId={c.id} Image={Picture} saved={saved} onSave={onSave}
+    onStartExperience={caseDraft && onCaseChange ? () => onCaseChange({...caseDraft, started:true}) : undefined}
+    inquiryTo={inquiryPath(c.business, source)} experienceInquiryTo={inquiryPath(c.business, {...source, section:'experience'})}
+    experience={study.business === 'hall' && caseDraft && onCaseChange ? <CaseExperience study={study} draft={caseDraft} onChange={onCaseChange} initialOpen={detailParams.get('section') === 'experience'}/> : undefined}/>;
+ }
  return <article className="application-detail"><h1>{theme||application.title}</h1><p className="application-audience">{application.audience}</p>
   <section className="scenario-example"><h2>原有主题配置说明</h2><p className="application-value">{relevantThemes[0]?.materialHint}</p><p className="muted">这里保留该主题的配置预览。完整应用方案请返回上一级查看；当前尚未接通生成服务。</p></section>
   <section className="scenario-production"><h2>这个主题可以配置什么</h2><ol>{relevantThemes[0]?.options.map(item=><li key={item.title}><h4>{item.title}</h4><p>{item.items.join(" / ")}</p></li>)}</ol></section>
@@ -287,14 +307,14 @@ function Cooperation({route,draft,themeChoices,onDraftChange}:{route:string;draf
   if(!data.description){const field=form.elements.namedItem('description') as HTMLTextAreaElement;field.setCustomValidity('请简单描述项目的目标和用途。');field.reportValidity();return;}
   onDraftChange(context.key,data);
   const business=categories.find(category=>category.title===data.direction)?.business||context.business;
-  setSummary(['咣当 AI影像 · 合作需求',...(business?['产品：'+businessName(business)]:[]),...(context.plan&&data.direction===context.direction?.title?['参考方案：'+context.plan.title]:[]),...(context.theme?['参考主题：'+context.theme.title,...selections]:[]),...(data.organization?['单位／项目：'+data.organization]:[]),'需求方向：'+data.direction,'需求描述：'+data.description,...(data.timing?['计划时间：'+data.timing]:[]),...(data.scope?['规模与交付要求：'+data.scope]:[]),...(data.name?['联系人：'+data.name]:[]),...(data.contact?['联系方式：'+data.contact]:[]),'','尚未发送，仅供复制留存。正式咨询渠道待开放。'].join('\n'));
+  setSummary(['咣当 AI影像 · 合作需求',...(business?['产品：'+businessName(business)]:[]),...(context.plan&&data.direction===context.direction?.title?['参考方案：'+context.plan.title]:[]),...(context.theme?['参考主题：'+context.theme.title,...selections]:[]),...(data.organization?['单位／项目：'+data.organization]:[]),'需求方向：'+data.direction,'需求描述：'+data.description,...(data.timing?['计划时间：'+data.timing]:[]),...(data.scope?['规模与交付要求：'+data.scope]:[]),...(data.name?['联系人：'+data.name]:[]),...(data.contact?['联系方式：'+data.contact]:[]),'','这份需求单尚未发送，可复制后与团队沟通。'].join('\n'));
   setCopyState('复制需求摘要');
  }
  return <div className={'consultation-page soft-consultation'+(bespoke?' bespoke-consultation':'')}>
-  <section className="page-intro compact"><span className="soft-consultation-kicker">一起，让想法成形</span><h1>{bespoke?'聊聊你的专属影片':'从你的项目开始。'}</h1><p>{bespoke?'告诉我们故事与用途，按需求确认方案和报价。':'选一个方向，写下你希望实现的事。'}</p></section>
+  <section className="page-intro compact"><span className="soft-consultation-kicker">一起，让想法成形</span><h1>{bespoke?'定制你的专属影片':context.business==='hall'?'为活动定制影像体验':'整理你的影像需求'}</h1><p>{bespoke?'写下想讲的故事与影片用途，整理成一份清楚的需求。':context.business==='hall'?'写下活动目标与参与方式，整理成一份清楚的需求。':'写下想实现的效果与使用需求，一起找到适合的影像方式。'}</p></section>
   {context.business?<section className="inquiry-context" aria-label="当前合作方向"><div><span>{businessName(context.business)}</span>{context.theme?<strong>参考主题：{context.theme.title}</strong>:context.plan?(planApplies?<strong>参考方案：{context.plan.title}</strong>:<strong>当前方向：{direction}（已取消原方案引用）</strong>):context.direction?<strong>{context.direction.title}</strong>:null}</div>{selections.length?<ul className="inquiry-theme-options">{selections.map(item=><li key={item}>{item}</li>)}</ul>:null}</section>:null}
   <div className="cooperate-grid">
-   <p className="notice consultation-state">当前可整理并复制需求，尚未发送给团队。</p>
+   <p className="notice consultation-state">填写后可预览、复制需求单，不会自动发送。</p>
    <form className="demand-form" onSubmit={submit} onChange={e=>remember(e.currentTarget)}>
     <label>需求方向<select name="direction" required value={direction} aria-invalid={directionMismatch} aria-describedby={directionMismatch?'direction-error':undefined} onChange={event=>setDirection(event.currentTarget.value)}><option value="" disabled>请选择需求方向</option>{(['hall','bespoke'] as Business[]).filter(business=>directions.some(category=>category.business===business)).map(business=><optgroup key={business} label={businessName(business)}>{directions.filter(category=>category.business===business).map(category=><option key={category.id}>{category.title}</option>)}</optgroup>)}<option>尚未确定，想先了解</option></select></label>
     {directionMismatch?<p id="direction-error" className="field-error" role="alert">当前参考主题属于“{themeDirection}”。请选择该方向，或从其他方向页面重新整理需求。</p>:null}
@@ -304,16 +324,15 @@ function Cooperation({route,draft,themeChoices,onDraftChange}:{route:string;draf
     <div className="form-pair"><label>计划时间（选填）<input name="timing" maxLength={100} defaultValue={initial.timing} placeholder="活动或交付时间"/></label><label>规模与交付要求（选填）<input name="scope" maxLength={160} defaultValue={initial.scope} placeholder={context.business==='hall'?'人数、场次':'片长、画幅'}/></label></div>
     <div className="form-pair"><label>联系人（选填）<input name="name" maxLength={50} defaultValue={initial.name} autoComplete="name" placeholder="怎么称呼你"/></label><label>联系方式（选填）<input name="contact" maxLength={100} defaultValue={initial.contact} placeholder="手机、邮箱或微信" autoComplete="off"/></label></div>
     </div></details>
-    <p className="field-hint">仅本机临时保留，刷新后清空。不会上传或发送。</p>
-    <button type="submit" className="button wide" disabled={directionMismatch}>整理需求摘要 <Icon name="arrow" size={18}/></button>
+    <p className="field-hint">可在“我的需求”中继续；刷新页面后清空。</p>
+    <button type="submit" className="button wide" disabled={directionMismatch}>查看需求单 <Icon name="arrow" size={18}/></button>
    </form>
-   {bespoke?<details className="consultation-guide soft-consultation-guide"><summary>高定创作如何开展<span aria-hidden="true">＋</span></summary><div className="soft-consultation-guide-body"><div className="consultation-visual"><Picture src={asset('images/editorial-20261029/bespoke-story-1920.webp')} alt="照片、资料与专属影片的创作方向示意"/><span>创作方向示意</span></div><h2>咨询后如何开展</h2><ol>{[{title:'需求沟通',text:'了解故事、现有资料、观看对象与用途。'},{title:'方案与报价',text:'沟通创作方向、服务范围与交付要求。'},{title:'团队创作',text:'确认后进行策划、样段、影像制作与后期。'},{title:'审片与交付',text:'按约定审片，并交付确认的影片版本。'}].map((step,index)=><li key={step.title}><span>{String(index+1).padStart(2,'0')}</span><div><h3>{step.title}</h3><p>{step.text}</p></div></li>)}</ol><section className="consultation-channel"><h3>联系创作团队</h3><p>正式联系方式待配置。当前可先整理并复制需求，尚未发送给团队。</p><LinkButton to="/bespoke?section=pricing" className="text-link">查看价格与服务范围<Icon name="arrow" size={16}/></LinkButton></section></div></details>:null}
+   {bespoke?<details className="consultation-guide soft-consultation-guide"><summary>高定创作如何开展<span aria-hidden="true">＋</span></summary><div className="soft-consultation-guide-body"><div className="consultation-visual"><Picture src={asset('images/editorial-20261029/bespoke-story-1920.webp')} alt="照片、资料与专属影片的创作方向示意"/><span>创作方向示意</span></div><h2>咨询后如何开展</h2><ol>{[{title:'需求沟通',text:'了解故事、现有资料、观看对象与用途。'},{title:'方案与报价',text:'沟通创作方向、服务范围与交付要求。'},{title:'团队创作',text:'确认后进行策划、样段、影像制作与后期。'},{title:'审片与交付',text:'按约定审片，并交付确认的影片版本。'}].map((step,index)=><li key={step.title}><span>{String(index+1).padStart(2,'0')}</span><div><h3>{step.title}</h3><p>{step.text}</p></div></li>)}</ol><section className="consultation-channel"><h3>联系创作团队</h3><p>先整理故事、资料与用途，形成需求单后再与团队确认。</p><LinkButton to="/bespoke" className="text-link">返回高定产品介绍<Icon name="arrow" size={16}/></LinkButton></section></div></details>:null}
   </div>
-  {summary?<Modal title="你的需求摘要" onClose={()=>setSummary('')}><div className="notice">尚未发送 · 可复制留存</div><textarea className="summary-text" readOnly value={summary} aria-label="需求摘要" rows={12}/><div className="action-row"><button className="button" onClick={copy}><Icon name="copy" size={17}/>{copyState}</button><button className="button secondary" onClick={()=>setSummary('')}>返回修改</button></div></Modal>:null}
+  {summary?<Modal title="我的需求单" onClose={()=>setSummary('')}><div className="notice">尚未发送 · 可复制留存</div><textarea className="summary-text" readOnly value={summary} aria-label="需求摘要" rows={12}/><div className="action-row"><button className="button" onClick={copy}><Icon name="copy" size={17}/>{copyState}</button><button className="button secondary" onClick={()=>setSummary('')}>返回修改</button><a className="text-link" href="#/mine?tab=requests" onClick={()=>setSummary('')}>去我的需求，稍后继续<Icon name="arrow" size={17}/></a></div></Modal>:null}
  </div>;
 }
 
-function Mine(){return <><section className="page-intro compact"><Eyebrow>YOUR STORY SPACE</Eyebrow><h1>我的</h1><p>为你的故事，留一个位置。</p></section><section className="profile-card"><div className="avatar"><Icon name="mine" size={36}/></div><div><h2>欢迎来到咣当</h2><p>账户待开放</p></div><span className="status-tag">访客浏览</span></section><div className="mine-grid">{[{title:'我的作品',desc:'账户与作品服务接入后开放。',icon:'works'},{title:'生成记录',desc:'现有体验产品的任务记录待核实接入。',icon:'image'}].map(x=><div className="mine-item" key={x.title}><Icon name={x.icon as IconName} size={28}/><h3>{x.title}</h3><span>暂未开放</span></div>)}</div><div className="content-panel"><h2>先从一段故事开始</h2><p>探索模板互动，或了解适合自己的专属影像创作。</p><div className="action-row"><LinkButton to="/hall">探索AI影像馆 <Icon name="arrow" size={17}/></LinkButton><LinkButton to="/bespoke" className="button secondary">了解高定AI影像</LinkButton></div></div></>;}
 
 function configurationForRoute(route:string){
  const parts=route.split('?')[0].split('/').filter(Boolean);
@@ -382,6 +401,14 @@ export default function Guangdang(){
  const focusedPath=useRef('');
  const memory=useRef<BrowsingMemory>({solutionViews:{},carouselIndices:{hall:0,bespoke:0},productViews:{hall:{section:'experience',filter:'all',scroll:{experience:0,introduction:0,applications:0,pricing:0}},bespoke:{section:'experience',filter:'all',scroll:{experience:0,introduction:0,applications:0,pricing:0}}},draft:null,inquiryDrafts:{},sampleViews:{},configurationReturns:{}});
  const [experienceMemory]=useState(createExperienceMemory);
+ const [caseDrafts,setCaseDrafts]=useState<Record<string,CaseDraft>>(()=>Object.fromEntries(hallCaseIds.map(id=>[id,createCaseDraft()])));
+ const [caseOrder,setCaseOrder]=useState<string[]>([]);
+ const [savedIds,setSavedIds]=useState<string[]>(()=>{try{return readSavedCases(window.localStorage);}catch{return [];}});
+ const [savedPersistent,setSavedPersistent]=useState(true);
+ const toggleSaved=(id:string)=>{const next=toggleSavedCase(savedIds,id);setSavedIds(next);let persisted=false;try{persisted=writeSavedCases(next,window.localStorage);}catch{}setSavedPersistent(persisted);setShare(next.includes(id)?(persisted?'已收藏，可在我的中查看':'已收藏，本次浏览中可在我的中查看'):'已取消收藏');};
+ const caseDraftsRef=useRef(caseDrafts);
+ const rememberCase=(id:string,next:CaseDraft)=>{const updated={...caseDraftsRef.current,[id]:next};caseDraftsRef.current=updated;setCaseDrafts(updated);setCaseOrder(order=>[id,...order.filter(item=>item!==id)]);};
+ useEffect(()=>()=>releaseCaseDrafts(caseDraftsRef.current),[]);
  useEffect(()=>()=>releaseExperienceMemory(experienceMemory),[experienceMemory]);
  useLayoutEffect(()=>{
   const root=document.documentElement;const previous=root.dataset.theme;
@@ -439,7 +466,7 @@ export default function Guangdang(){
  },[]);
  useLayoutEffect(()=>{window.scrollTo({top:0,behavior:'instant'});},[route]);
  useEffect(()=>()=>{const photo=memory.current.draft?.value.photo;if(photo)URL.revokeObjectURL(photo);memory.current.draft=null;},[]);
- useEffect(()=>{const configuration=configurationForRoute(route);const title=main.current?.querySelector('h1')?.textContent?.trim()||configuration?.title||(route.startsWith('/hall')?'AI影像馆':route.startsWith('/bespoke')?'高定AI影像':route.startsWith('/samples/hall')?'模板样片':route.startsWith('/samples/bespoke')?'高定样片':route.startsWith('/works')?'应用方案':route.startsWith('/cooperate')?'合作咨询':route.startsWith('/mine')?'我的':'属于你的AI片场');document.title='咣当 AI影像 · '+title;const nextPath=route.split('?')[0];if(focusedPath.current!==nextPath){main.current?.focus({preventScroll:true});focusedPath.current=nextPath;}},[route]);
+ useEffect(()=>{const configuration=configurationForRoute(route);const title=main.current?.querySelector('h1')?.textContent?.trim()||configuration?.title||(route.startsWith('/hall')?'AI影像馆':route.startsWith('/bespoke')?'AI高定影像':route.startsWith('/samples/hall')?'模板样片':route.startsWith('/samples/bespoke')?'高定样片':route.startsWith('/works')?'应用方案':route.startsWith('/cooperate')?'合作咨询':route.startsWith('/mine')?'我的':'属于你的AI片场');document.title='咣当 AI影像 · '+title;const nextPath=route.split('?')[0];if(focusedPath.current!==nextPath){main.current?.focus({preventScroll:true});focusedPath.current=nextPath;}},[route]);
  useEffect(()=>{if(!share)return;const timer=setTimeout(()=>setShare(''),3500);return()=>clearTimeout(timer);},[share]);
  async function sharePage(){try{await navigator.clipboard.writeText(window.location.href);setShare('页面链接已复制，可分享给客户或同事。');}catch{setShare('请复制浏览器地址：'+window.location.href);}}
  function confirmThemeChange(){
@@ -448,8 +475,9 @@ export default function Guangdang(){
  }
  const path=route.split('?')[0];const parts=path.split('/').filter(Boolean);const c=categoryById.get(parts[1]||'');
  const configuration=configurationForRoute(route);
- const active=path.startsWith('/cooperate')?'cooperate':path==='/experience-center'||parts[0]==='experience'?'play':path==='/works'||path==='/hall'||path==='/bespoke'||parts[0]==='category'||parts[0]==='theme'||parts[0]==='samples'?'works':path==='/'?'home':'';
- const navigation=[{id:'home',title:'首页',to:'/'},{id:'works',title:'应用方案',to:'/works'},{id:'play',title:'体验演示',to:'/experience-center?mode=template'},{id:'cooperate',title:'合作需求',to:'/cooperate'}] as const;
+ const routeBusiness=path==='/hall'||path==='/experience-center'||parts[0]==='experience'?'hall':path==='/bespoke'?'bespoke':c?.business||(path==='/works'?(new URLSearchParams(route.split('?')[1]||'').get('product')==='bespoke'?'bespoke':'hall'):path.startsWith('/cooperate')?inquiryContext(route).business:parts[0]==='samples'?parts[1]:undefined);
+ const active=path==='/'?'home':path==='/mine'?'mine':routeBusiness;
+ const navigation=[{id:'home',icon:'home',title:'首页',to:'/'},{id:'hall',icon:'play',title:'AI影像馆',to:'/hall'},{id:'bespoke',icon:'spark',title:'AI高定影像',to:'/bespoke'},{id:'mine',icon:'mine',title:'我的',to:'/mine'}] as const;
  const routeParams=new URLSearchParams(route.split('?')[1]||'');
  const returnFilter=routeParams.get('filter');
  const solutionReturn='/works'+(returnFilter==='hall'||returnFilter==='bespoke'?'?product='+returnFilter:'');
@@ -457,7 +485,7 @@ export default function Guangdang(){
  const sampleBack=sampleCategory && sampleCategory.business===parts[1]?{to:'/category/'+sampleCategory.id,label:'返回方案详情'}:{to:'/'+parts[1],label:'返回'+businessName(parts[1] as Business)};
  const centerBack=experienceReturnFor(route);
  const hasCenterReturn=Boolean(normalizeExperienceReturn(routeParams.get('returnTo'))||routeParams.get('source')==='brand');
- const showBack=parts.length>0&&path!=='/works'&&(path!=='/cooperate'||Boolean(inquiryContext(route).business))&&(path!=='/experience-center'||hasCenterReturn);
+ const showBack=parts.length>0&&!['/works','/hall','/bespoke','/mine'].includes(path)&&(path!=='/cooperate'||Boolean(inquiryContext(route).business))&&(path!=='/experience-center'||hasCenterReturn);
  const centerCategory=categoryById.get(centerBack.to.split('?')[0].split('/')[2]||'');
  const centerOrigin=new URLSearchParams(centerBack.to.split('?')[1]||'');
  const centerMode=routeParams.get('mode');
@@ -468,7 +496,7 @@ export default function Guangdang(){
   :path==='/hall'||path==='/bespoke'?{to:'/works?product='+path.slice(1),label:path==='/hall'?'返回活动方案':'返回定制方案'}
   :parts[0]==='samples'?sampleBack
   :parts[0]==='theme'?{to:'/category/'+c?.id,label:'返回方案详情'}
-  :parts[0]==='category'?(routeParams.get('from')==='solutions'?{to:solutionReturn,label:'返回方案列表'}:{to:c?'/'+c.business+'?section=applications&restore=1':'/',label:'返回'+businessName(c?.business||'hall')})
+  :parts[0]==='category'?(routeParams.get('from')==='mine'?{to:'/mine?tab='+(routeParams.get('tab')==='experience'?'experience':'saved'),label:routeParams.get('tab')==='experience'?'返回我的体验':'返回灵感收藏'}:routeParams.get('from')==='solutions'?{to:solutionReturn,label:'返回方案列表'}:{to:c?'/'+c.business+'?section=applications&case='+c.id:'/',label:'返回'+businessName(c?.business||'hall')})
   :parts[0]==='experience'&&configuration?memory.current.configurationReturns[configuration.id]||{to:'/samples/hall?preview=themes',label:'返回主题配置预览'}
   :{to:'/',label:'返回首页'};
  let page:ReactNode;
@@ -476,12 +504,12 @@ export default function Guangdang(){
  else if(path==='/experience-center')page=<ExperienceCenter route={route} memory={experienceMemory} Image={Picture} backLabel={centerBack.label} onBack={()=>go(centerBack.to)} onConsult={()=>go(centerInquiry)}/>;
  else if(path==='/hall'||path==='/bespoke')page=<Catalogue key={path} business={path.slice(1) as Business} memory={memory.current} route={route}/>;
  else if(parts[0]==='samples'&&(parts[1]==='hall'||parts[1]==='bespoke')&&parts.length===2)page=<Samples key={route} business={parts[1]} memory={memory.current} route={route}/>;
- else if(parts[0]==='category'&&parts.length===2&&c)page=<Detail key={route} category={c} route={route}/>;
+ else if(parts[0]==='category'&&parts.length===2&&c)page=<Detail key={route} category={c} route={route} caseDraft={caseDrafts[c.id]} onCaseChange={next=>rememberCase(c.id,next)} saved={savedIds.includes(c.id)} onSave={()=>toggleSaved(c.id)}/>;
  else if(parts[0]==='theme'&&parts.length===3&&/^(0|[1-9]\d*)$/.test(parts[2])&&c&&c.themes[Number(parts[2])])page=<Detail key={route} category={c} themeIndex={Number(parts[2])} route={route}/>;
  else if(parts[0]==='experience'&&configuration)page=<Experience key={configuration.id} theme={configuration} draft={memory.current.draft?.themeId===configuration.id?memory.current.draft.value:undefined} onDraftChange={rememberDraft}/>;
  else if(path==='/works')page=<SolutionGallery route={route} view={memory.current.solutionViews[route]||(memory.current.solutionViews[route]={scroll:0})} Image={Picture} MediaDisplay={MediaDisplay}/>;
  else if(path==='/cooperate'){const context=inquiryContext(route);page=<Cooperation key={route} route={route} draft={memory.current.inquiryDrafts[context.key]} themeChoices={context.theme&&memory.current.draft?.themeId===context.theme.id?memory.current.draft.value.choices:undefined} onDraftChange={(key,value)=>{memory.current.inquiryDrafts[key]=value;}}/>;}
- else if(path==='/mine')page=<Mine/>;
+ else if(path==='/mine')page=<MySpace route={route} drafts={caseDrafts} caseOrder={caseOrder} inquiries={memory.current.inquiryDrafts} savedIds={savedIds} persistent={savedPersistent} onUnsave={toggleSaved} Image={Picture} inquiryLink={key=>{const [business,id,theme]=key.split(':');return business==='hall'||business==='bespoke'?inquiryPath(business,{source:'mine',direction:id||undefined,theme:theme||undefined}):'/cooperate?source=mine';}}/>;
  else page=<><Empty title="暂时没有这个页面">这个入口可能已经更新，可以返回首页重新探索。</Empty><LinkButton to="/">返回首页</LinkButton></>;
  return <>
   <div className="aurora-backdrop" aria-hidden="true"/>
@@ -494,9 +522,9 @@ export default function Guangdang(){
   <main id="main" data-route={path} ref={main} tabIndex={-1} key={path} className={'page-shell compact-shell lightfield-page '+(path==='/'?'is-home':'')+' '+(path==='/hall'||path==='/bespoke'?'is-business':'')+' '+(path==='/experience-center'?'is-experience-center':'')}>
    {showBack?<a className="back-button" href={'#'+pageBack.to}><Icon name="back" size={16}/>{pageBack.label}</a>:null}{page}
   </main>
-  <nav className="mobile-nav" aria-label="底部导航">{navigation.map(item=><a key={item.id} href={'#'+item.to} className={active===item.id?'active':''} aria-current={active===item.id?'page':undefined}><Icon name={item.id}/><span>{item.title}</span></a>)}</nav>
+  <nav className="mobile-nav" aria-label="底部导航">{navigation.map(item=><a key={item.id} href={'#'+item.to} className={active===item.id?'active':''} aria-current={active===item.id?'page':undefined}><Icon name={item.icon}/><span>{item.title}</span></a>)}</nav>
   {share?<div className="toast" role="status">{share}</div>:null}
-  {about?<Modal title="关于咣当" onClose={()=>setAbout(false)}><p>咣当为品牌与机构提供 AI 影像互动和专属影片创作。</p><div className="about-links"><a className="button secondary" href="#/works" onClick={()=>setAbout(false)}>了解应用方案</a><a className="button secondary" href="#/experience-center?mode=template" onClick={()=>setAbout(false)}>体验产品能力</a></div><p>方案配图为内容参考，正式样片待上架。当前可体验设定与本机素材预览；生成和咨询渠道待接入。</p><p className="muted">模板与自定义分别保留本次浏览的设定，刷新后清空。照片不上传，需求不自动发送。</p><button className="button wide" onClick={()=>setAbout(false)}>继续浏览</button></Modal>:null}
+  {about?<Modal title="关于咣当" onClose={()=>setAbout(false)}><p>咣当提供 AI 影像互动与专属影片定制。</p><div className="about-links"><a className="button secondary" href="#/hall" onClick={()=>setAbout(false)}>了解AI影像馆</a><a className="button secondary" href="#/bespoke" onClick={()=>setAbout(false)}>了解AI高定影像</a></div><p>案例配图用于说明创意。当前可以选择内容、预览照片；视频生成尚未开放，需求单不会自动发送。</p><p className="muted">收藏保存在当前设备；体验与需求在本次浏览内保留，刷新后清空。</p><button className="button wide" onClick={()=>setAbout(false)}>继续浏览</button></Modal>:null}
   {pendingRoute?<Modal title="更换主题？" onClose={()=>setPendingRoute(null)}><p>更换后，当前主题的选择和本机照片将被清空。复制的文字配置可继续留存。</p><div className="action-row"><button className="button secondary" onClick={()=>setPendingRoute(null)}>保留当前配置</button><button className="button" onClick={confirmThemeChange}>更换并清空</button></div></Modal>:null}
  </>;
 }

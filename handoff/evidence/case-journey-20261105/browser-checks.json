@@ -1,0 +1,222 @@
+{
+  "caseChecks": [
+    {
+      "caseId": "event",
+      "selected": [
+        "冒险伙伴（原创示意）\n+",
+        "奇幻城堡\n+",
+        "并肩出发\n+"
+      ],
+      "result": "动漫伙伴\n冒险伙伴（原创示意）\n奇幻场景\n奇幻城堡\n互动方式\n并肩出发",
+      "generationDisabled": true
+    },
+    {
+      "caseId": "team",
+      "selected": [
+        "一线服务\n+",
+        "专注投入\n+"
+      ],
+      "result": "岗位类型\n一线服务\n职业风采\n专注投入",
+      "generationDisabled": true
+    },
+    {
+      "caseId": "campus",
+      "selected": [
+        "教学楼\n+",
+        "奋斗时光\n+",
+        "与好友在校园合影，定格青春。\n+"
+      ],
+      "result": "校园地点\n教学楼\n青春故事\n奋斗时光\n毕业结尾\n与好友在校园合影，定格青春。",
+      "generationDisabled": true
+    }
+  ],
+  "bespokeChecks": [
+    {
+      "caseId": "person",
+      "title": "一位人物的职业故事",
+      "experienceCount": 0,
+      "consultHref": "#/cooperate?product=bespoke&source=application&direction=person",
+      "returnHref": "#/category/person"
+    },
+    {
+      "caseId": "family",
+      "title": "一段跨代的家庭记忆",
+      "experienceCount": 0,
+      "consultHref": "#/cooperate?product=bespoke&source=application&direction=family",
+      "returnHref": "#/category/family"
+    },
+    {
+      "caseId": "enterprise",
+      "title": "企业周年记忆影片",
+      "experienceCount": 0,
+      "consultHref": "#/cooperate?product=bespoke&source=application&direction=enterprise",
+      "returnHref": "#/category/enterprise"
+    },
+    {
+      "caseId": "city",
+      "title": "一条街区的城市记忆",
+      "experienceCount": 0,
+      "consultHref": "#/cooperate?product=bespoke&source=application&direction=city",
+      "returnHref": "#/category/city"
+    }
+  ],
+  "layoutChecks": [
+    {
+      "path": "#/",
+      "scrollWidth": 305,
+      "title": "你的故事，有了新的打开方式。",
+      "width": 320
+    },
+    {
+      "path": "#/hall",
+      "scrollWidth": 305,
+      "title": "AI影像馆",
+      "width": 320
+    },
+    {
+      "path": "#/category/brand",
+      "scrollWidth": 305,
+      "title": "展开高光，定格非凡",
+      "width": 320
+    },
+    {
+      "path": "#/category/event",
+      "scrollWidth": 305,
+      "title": "动漫节 IP 奇幻夜",
+      "width": 320
+    },
+    {
+      "path": "#/category/team",
+      "scrollWidth": 305,
+      "title": "平凡的岗位，不平凡的我",
+      "width": 320
+    },
+    {
+      "path": "#/category/campus",
+      "scrollWidth": 305,
+      "title": "把青春留在这里",
+      "width": 320
+    },
+    {
+      "path": "#/bespoke",
+      "scrollWidth": 305,
+      "title": "高定AI影像",
+      "width": 320
+    },
+    {
+      "path": "#/category/person",
+      "scrollWidth": 305,
+      "title": "一位人物的职业故事",
+      "width": 320
+    },
+    {
+      "path": "#/category/family",
+      "scrollWidth": 305,
+      "title": "一段跨代的家庭记忆",
+      "width": 320
+    },
+    {
+      "path": "#/category/enterprise",
+      "scrollWidth": 305,
+      "title": "企业周年记忆影片",
+      "width": 320
+    },
+    {
+      "path": "#/category/city",
+      "scrollWidth": 305,
+      "title": "一条街区的城市记忆",
+      "width": 320
+    },
+    {
+      "path": "#/mine",
+      "scrollWidth": 305,
+      "title": "我的",
+      "width": 320
+    },
+    {
+      "path": "#/",
+      "scrollWidth": 1280,
+      "title": "你的故事，有了新的打开方式。",
+      "width": 1280
+    },
+    {
+      "path": "#/hall",
+      "scrollWidth": 1265,
+      "title": "AI影像馆",
+      "width": 1280
+    },
+    {
+      "path": "#/category/brand",
+      "scrollWidth": 1265,
+      "title": "展开高光，定格非凡",
+      "width": 1280
+    },
+    {
+      "path": "#/category/event",
+      "scrollWidth": 1265,
+      "title": "动漫节 IP 奇幻夜",
+      "width": 1280
+    },
+    {
+      "path": "#/category/team",
+      "scrollWidth": 1265,
+      "title": "平凡的岗位，不平凡的我",
+      "width": 1280
+    },
+    {
+      "path": "#/category/campus",
+      "scrollWidth": 1265,
+      "title": "把青春留在这里",
+      "width": 1280
+    },
+    {
+      "path": "#/bespoke",
+      "scrollWidth": 1265,
+      "title": "高定AI影像",
+      "width": 1280
+    },
+    {
+      "path": "#/category/person",
+      "scrollWidth": 1265,
+      "title": "一位人物的职业故事",
+      "width": 1280
+    },
+    {
+      "path": "#/category/family",
+      "scrollWidth": 1265,
+      "title": "一段跨代的家庭记忆",
+      "width": 1280
+    },
+    {
+      "path": "#/category/enterprise",
+      "scrollWidth": 1265,
+      "title": "企业周年记忆影片",
+      "width": 1280
+    },
+    {
+      "path": "#/category/city",
+      "scrollWidth": 1265,
+      "title": "一条街区的城市记忆",
+      "width": 1280
+    },
+    {
+      "path": "#/mine",
+      "scrollWidth": 1265,
+      "title": "我的",
+      "width": 1280
+    }
+  ],
+  "photoFlow": [
+    "valid PNG accepted",
+    "consent gate required",
+    "Mine restored photo and step",
+    "WEBP replacement reset consent",
+    "SVG rejected and previous photo retained",
+    "remove photo allowed continuing"
+  ],
+  "consultationReturn": {
+    "path": "#/category/brand?section=experience",
+    "top": 90.0546875,
+    "step": 2
+  }
+}

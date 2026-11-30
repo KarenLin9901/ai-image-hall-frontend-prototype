@@ -10,7 +10,7 @@ import { execFileSync } from 'node:child_process';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const temporary=await mkdtemp(join(tmpdir(),'guangdang-content-'));
-let data,guards,editorial,navigation,scenarios,App;
+let data,guards,editorial,navigation,scenarios,studyData,savedState,App;
 try {
   execFileSync(process.execPath,[resolve(root,'node_modules/typescript/bin/tsc'),'app/guangdang-data.ts','app/guangdang-guards.ts','app/mobile-editorial-data.ts','app/experience-navigation.ts','app/scenario-plans.ts','app/Guangdang.tsx','--jsx','react-jsx','--target','ES2022','--module','ESNext','--moduleResolution','Bundler','--types','vite/client','--skipLibCheck','--outDir',temporary],{cwd:root,stdio:'pipe'});
   // Render the actual React pages without a browser to guard public entry points.
@@ -22,6 +22,8 @@ try {
     await writeFile(join(temporary,name.replace(/\.js$/,'.mjs')),compiled);
   }
   App=(await import(pathToFileURL(join(temporary,'Guangdang.mjs')).href)).default;
+  studyData=await import(pathToFileURL(join(temporary,'case-studies.mjs')).href);
+  savedState=await import(pathToFileURL(join(temporary,'my-space-state.mjs')).href);
   scenarios=(await import(pathToFileURL(join(temporary,'scenario-plans.mjs')).href)).scenarioPlans;
   navigation=await import(pathToFileURL(join(temporary,'experience-navigation.mjs')).href);
   editorial=await import(pathToFileURL(join(temporary,'mobile-editorial-data.mjs')).href);
@@ -259,18 +261,14 @@ function renderPublicPage(route) {
   }
 }
 
-test('public proposals are read-only explanations with one contextual experience destination for hall products',()=>{
+test('case pages pair concise visual stories with their own experience or commissioning action',()=>{
   for(const category of data.categories) {
-    const route='/category/'+category.id+'?from=solutions&filter='+category.business;
-    const {main,hrefs}=renderPublicPage(route);
-    assert.doesNotMatch(main,/<(?:form|input|select|textarea)\b|aria-pressed=/,category.id+': configuration belongs in the experience center');
-    assert.match(main,/方案示例/,category.id+': proposed work must not appear as delivered work');
-    assert.ok(hrefs.some(href=>href.startsWith('#/cooperate?')&&new URLSearchParams(href.split('?')[1]).get('direction')===category.id),category.id+': cooperation retains the chosen direction');
-    const experiences=hrefs.filter(href=>href.startsWith('#/experience-center?'));
-    if(category.business==='hall') {
-      assert.equal(experiences.length,1,category.id+': one clear experience destination');
-      assert.equal(navigation.experienceReturnFor(experiences[0].slice(1)).to,route,category.id+': return preserves solution context');
-    } else assert.equal(experiences.length,0,category.id+': commissioned stories are not a self-service generator');
+    const {main,hrefs}=renderPublicPage('/category/'+category.id);
+    assert.ok(main.includes(studyData.caseStudies[category.id].title));
+    assert.ok(hrefs.some(href=>href.startsWith('#/cooperate?')&&new URLSearchParams(href.split('?')[1]).get('direction')===category.id));
+    assert.ok(!hrefs.some(href=>href.startsWith('#/experience-center')),'case reading must not restart generic template selection');
+    if(category.business==='hall') assert.match(main,/case-experience/);
+    else assert.doesNotMatch(main,/case-experience|生成服务待接入|选择主角照片/);
   }
 });
 
@@ -301,16 +299,17 @@ test('experience-to-cooperation returns retain valid mode and catalogue context 
   assert.equal(navigation.normalizeExperienceRoute(valid),navigation.experiencePathFor('template','/category/brand?from=solutions&filter=hall'));
 });
 
-test('the homepage sends both service choices directly to their corresponding solution lists',()=>{
+test('home opens a product introduction before the four contextual cases',()=>{
   const {anchors}=renderPublicPage('/');
-  for(const [service,business] of [['AI影像馆','hall'],['高定AI影像','bespoke']]) {
+  for(const [service,business] of [['AI影像馆','hall'],['AI高定影像','bespoke']]) {
     const entry=anchors.filter(anchor=>anchor.text.includes(service));
-    assert.equal(entry.length,1,service+': one clear service choice');
-    assert.equal(entry[0].href,'#/works?product='+business,service+': go directly to suitable solutions');
-    const {hrefs}=renderPublicPage('/works?product='+business);
+    assert.equal(entry.length,1);assert.equal(entry[0].href,'#/'+business);
+    const {main,hrefs}=renderPublicPage('/'+business);
+    assert.ok(main.indexOf('journey-product-intro')<main.indexOf('journey-scenarios'));
     const destinations=hrefs.filter(href=>href.startsWith('#/category/'));
-    assert.equal(destinations.length,data.categories.filter(category=>category.business===business).length);
+    assert.equal(destinations.length,4);
     for(const href of destinations)assert.equal(data.categoryById.get(href.split('?')[0].split('/')[2]).business,business);
+    assert.ok(!hrefs.some(href=>href.startsWith('#/experience-center')));
   }
 });
 
@@ -335,8 +334,8 @@ test('cooperation from an experience preserves its proposal only when it matches
     assert.equal(guards.safeRoute(route),route,'route guard must preserve nested return encoding');
     const {main,anchors}=renderPublicPage(guards.safeRoute(route));
     assert.equal(anchors.find(anchor=>anchor.text==='返回体验演示')?.href,'#'+experienceReturn,'cooperation returns to the exact mode and proposal filter');
-    assert.ok(main.includes('参考方案：'+editorial.editorialPlans.brand.title));
-    assert.match(main,/尚未发送/,'return context must not imply a sent consultation');
+    assert.ok(main.includes('参考方案：'+studyData.caseStudies.brand.title));
+    assert.match(main,/不会自动发送/,'return context must not imply a sent consultation');
     const mismatched=renderPublicPage(route.replace('direction=brand','direction=event')).main;
     assert.match(mismatched,/返回体验演示/);
     assert.doesNotMatch(mismatched,/参考方案：/,'an unrelated direction must not inherit the experience proposal');
@@ -348,8 +347,8 @@ test('cooperation from an experience preserves its proposal only when it matches
   const wrongBusiness=renderPublicPage('/cooperate?'+new URLSearchParams({product:'bespoke',source:'experience',experienceReturn:navigation.experiencePathFor('template',returnTo),direction:'person'})).main;
   assert.doesNotMatch(wrongBusiness,/返回体验演示|参考方案：/,'self-service experience context cannot be assigned to bespoke work');
   const direct=renderPublicPage('/cooperate?product=hall&source=application&direction=brand&origin=solutions&filter=hall').main;
-  assert.match(direct,/返回方案详情/);
-  assert.ok(direct.includes('参考方案：'+editorial.editorialPlans.brand.title));
+  assert.match(direct,/返回案例详情/);
+  assert.ok(direct.includes('参考方案：'+studyData.caseStudies.brand.title));
 });
 
 
@@ -367,9 +366,82 @@ test('route validation preserves nested query encoding and still rejects malform
   assert.equal(guards.safeRoute('/category/%62rand?from=solutions&returnTo=%252Fhall'),'/category/brand?from=solutions&returnTo=%252Fhall','only the path is decoded');
 });
 
-test('product explanations return to the appropriate solution list instead of the homepage',()=>{
-  for(const [business,label] of [['hall','返回活动方案'],['bespoke','返回定制方案']]) {
-    const {anchors}=renderPublicPage('/'+business);
-    assert.equal(anchors.find(anchor=>anchor.text===label)?.href,'#/works?product='+business);
+test('my space connects saved inspiration, experiences and requests with honest empty states',()=>{
+  const saved=renderPublicPage('/mine');
+  assert.match(saved.main,/灵感收藏/);assert.match(saved.main,/我的体验/);assert.match(saved.main,/我的需求/);
+  assert.ok(saved.hrefs.includes('#/hall'));assert.ok(saved.hrefs.includes('#/bespoke'));
+  const experience=renderPublicPage('/mine?tab=experience');
+  assert.match(experience.main,/暂无作品/);assert.match(experience.main,/视频生成暂未开放/);assert.match(experience.main,/刷新页面后清空/);
+  const requests=renderPublicPage('/mine?tab=requests');
+  assert.ok(requests.hrefs.includes('#/cooperate?product=bespoke&source=mine'));assert.match(requests.main,/不会自动发送/);
+  for(const {main} of [saved,experience,requests])assert.doesNotMatch(main,/账户待开放|访客模式|服务待接入|已生成作品/);
+});
+
+test('1127 cases support dependent choices, years and participant-written text',()=>{
+  const c=studyData.caseStudies;
+  assert.deepEqual(c.brand.groups.map(g=>g.id),['look','pose']);
+  assert.deepEqual(c.team.groups.map(g=>g.id),['year','role','highlight']);
+  const [year,role,highlight]=c.team.groups;
+  assert.ok(studyData.validChoice(year,{year:'2018'}));
+  assert.ok(!studyData.validChoice(year,{year:'9999'}));
+  for(const option of role.options) assert.equal(studyData.optionsFor(highlight,{role:option}).length,2);
+  assert.ok(!studyData.validChoice(highlight,{role:'市场营销',highlight:'攻克技术难题'}));
+  const [partner,scene,adventure]=c.event.groups;
+  for(const option of partner.options) assert.ok(studyData.optionsFor(scene,{partner:option}).length);
+  assert.ok(studyData.validChoice(adventure,{interaction:'一起去月球观星'}));
+  assert.ok(!studyData.validChoice(adventure,{interaction:'  '}));
+  assert.ok(studyData.validChoice(c.campus.groups[2],{ending:'明年再聚'}));
+  for(const id of studyData.bespokeCaseIds)assert.equal(c[id].groups.length,0);
+});
+
+
+test('case cooperation returns to its embedded experience without losing catalogue context',()=>{
+  for(const extra of ['', '&origin=solutions&filter=hall']) {
+    const {anchors}=renderPublicPage('/cooperate?product=hall&source=application&section=experience&direction=brand'+extra);
+    assert.equal(anchors.find(a=>a.text==='返回主题体验')?.href,'#/category/brand'+(extra?'?from=solutions&filter=hall&':'?')+'section=experience');
+  }
+});
+
+
+test('product definitions and concrete benefits come before scenario inspiration',()=>{
+  for(const business of ['hall','bespoke']) {
+    const {main}=renderPublicPage('/'+business);
+    const introduction=main.match(/<header class="journey-product-intro"[\s\S]*?<\/header>/)?.[0];
+    assert.ok(introduction);assert.match(introduction,business==='hall'?/AI 影像互动产品/:/AI 影片定制服务/);
+    assert.doesNotMatch(introduction,/动漫节|员工关怀|校园毕业|城市文旅/);
+    assert.ok(main.indexOf('journey-highlights')<main.indexOf('journey-scenarios'));
+    const list=main.match(/<ol class="journey-feature-list">([\s\S]*?)<\/ol>/)?.[1];
+    assert.equal((list?.match(/<h3>/g)||[]).length,business==='hall'?4:3);
+    for(const label of ['产品介绍','核心亮点','场景启发','合作流程']) assert.ok(main.includes(label));
+  }
+});
+
+test('saved inspiration persists only valid case identifiers and recovers from unusable storage',()=>{
+  let payload='';const storage={getItem:()=>payload,setItem:(_key,value)=>{payload=value;}};
+  const ids=savedState.toggleSavedCase(['brand'],'family');
+  assert.equal(savedState.writeSavedCases([...ids,'unknown','brand',{photo:'private'}],storage),true);
+  assert.deepEqual(JSON.parse(payload),['family','brand']);
+  assert.deepEqual(savedState.readSavedCases(storage),['family','brand']);
+  assert.deepEqual(savedState.toggleSavedCase(ids,'family'),['brand']);
+  assert.deepEqual(savedState.readSavedCases({getItem:()=>'{broken'}),[]);
+  assert.deepEqual(savedState.readSavedCases({getItem:()=>{throw new Error('blocked');}}),[]);
+  assert.equal(savedState.writeSavedCases(ids,{setItem:()=>{throw new Error('full');}}),false);
+});
+
+test('my space restores each origin without accepting arbitrary return destinations',()=>{
+  for(const [tab,label] of [['saved','返回灵感收藏'],['experience','返回我的体验'],['https://example.com','返回灵感收藏']]){
+    const {anchors}=renderPublicPage('/category/brand?from=mine&tab='+encodeURIComponent(tab));
+    assert.equal(anchors.find(a=>a.text===label)?.href,'#/mine?tab='+(tab==='experience'?'experience':'saved'));
+  }
+  const {anchors,main}=renderPublicPage('/cooperate?product=bespoke&source=mine&direction=family&returnTo=https://example.com');
+  assert.equal(anchors.find(a=>a.text==='返回我的需求')?.href,'#/mine?tab=requests');
+  assert.ok(main.includes(studyData.caseStudies.family.title));
+});
+
+
+test('consultation from a saved case keeps the path back to my space',()=>{
+  for(const [business,id,tab] of [['bespoke','family','saved'],['hall','brand','experience']]) {
+    const {anchors}=renderPublicPage('/cooperate?product='+business+'&source=application&direction='+id+'&origin=mine&tab='+tab);
+    assert.equal(anchors.find(a=>a.text==='返回案例详情')?.href,'#/category/'+id+'?from=mine&tab='+tab);
   }
 });

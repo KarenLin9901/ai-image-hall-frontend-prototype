@@ -1,0 +1,47 @@
+html[data-theme] body.cinema-app.soft-ui .my-space {max-width:780px;margin:auto;color:var(--su-ink);padding:12px 0 30px}
+.my-space :is(h1,h2,h3,p) {margin:0}
+html[data-theme] body.cinema-app.soft-ui .my-space-heading>p {font-size:12px;color:var(--su-accent);margin-bottom:14px}
+html[data-theme] body.cinema-app.soft-ui .my-space-heading h1 {font-size:36px;font-weight:550;line-height:1.3}
+html[data-theme] body.cinema-app.soft-ui .my-space-heading>span {display:block;color:var(--su-muted);font-size:14px;margin:10px 0 28px}
+html[data-theme] body.cinema-app.soft-ui .my-space-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px;background:var(--su-soft);border-radius:22px;margin-bottom:30px}
+html[data-theme] body.cinema-app.soft-ui .my-space-tabs a {min-height:50px;border-radius:17px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:13px;color:var(--su-muted)}
+html[data-theme] body.cinema-app.soft-ui .my-space-tabs a[aria-current] {background:var(--su-panel);color:var(--su-ink);box-shadow:0 2px 10px #24252b05}
+html[data-theme] body.cinema-app.soft-ui .my-space-tabs span {font-size:10px;opacity:.75}
+html[data-theme] body.cinema-app.soft-ui .my-section-heading {margin:0 2px 20px}
+html[data-theme] body.cinema-app.soft-ui .my-section-heading h2 {font-size:21px;font-weight:500;line-height:1.5}
+html[data-theme] body.cinema-app.soft-ui .my-section-heading p {font-size:13px;color:var(--su-muted);line-height:1.8;margin-top:8px}
+html[data-theme] body.cinema-app.soft-ui .my-content-list {display:grid;gap:14px}
+html[data-theme] body.cinema-app.soft-ui :is(.my-inspiration,.my-resume,.my-request) {border-radius:24px;background:var(--su-panel);overflow:hidden}
+html[data-theme] body.cinema-app.soft-ui .my-content-link {display:flex;align-items:center;gap:15px;padding:18px;color:var(--su-ink)}
+html[data-theme] body.cinema-app.soft-ui .my-content-link>div:not(.my-thumb) {flex:1;min-width:0}
+html[data-theme] body.cinema-app.soft-ui .my-content-link>.my-thumb {width:72px;height:92px;flex-shrink:0;border-radius:16px;overflow:hidden;background:var(--su-soft);position:relative}
+html[data-theme] body.cinema-app.soft-ui .my-thumb img {width:100%;height:100%;object-fit:cover}
+html[data-theme] body.cinema-app.soft-ui .my-space small {font-size:11px;color:var(--su-muted);line-height:1.7}
+html[data-theme] body.cinema-app.soft-ui .my-space :is(.my-content-link,.my-request) h3 {font-size:16px;line-height:1.6;font-weight:500;margin:5px 0}
+html[data-theme] body.cinema-app.soft-ui .my-space :is(.my-content-link,.my-request) p {font-size:12px;line-height:1.7;color:var(--su-muted)}
+html[data-theme] body.cinema-app.soft-ui .my-space :is(.my-content-link,.my-request) strong {display:flex;align-items:center;gap:12px;font-size:12px;font-weight:500;color:var(--su-accent);margin-top:12px}
+html[data-theme] body.cinema-app.soft-ui .my-remove {display:block;margin:0 16px 8px auto;min-height:44px;padding:8px 12px;border:0;background:transparent;color:var(--su-muted);font-size:12px;cursor:pointer}
+html[data-theme] body.cinema-app.soft-ui .my-empty {padding:28px 22px;border-radius:26px;background:var(--su-panel);text-align:center}
+html[data-theme] body.cinema-app.soft-ui .my-empty>span {display:grid;place-items:center;width:54px;height:54px;margin:0 auto 18px;border-radius:50%;font-size:26px;color:var(--su-accent);background:var(--su-soft)}
+html[data-theme] body.cinema-app.soft-ui .my-empty h3 {font-size:18px;font-weight:500;line-height:1.5}
+html[data-theme] body.cinema-app.soft-ui .my-empty p {font-size:13px;color:var(--su-muted);line-height:1.8;margin:10px 0 20px}
+html[data-theme] body.cinema-app.soft-ui .my-product-links {display:grid;gap:9px;text-align:left}
+html[data-theme] body.cinema-app.soft-ui .my-product-links a {display:flex;justify-content:space-between;align-items:center;padding:12px 16px;min-height:48px;background:var(--su-soft);border-radius:16px;font-size:13px}
+html[data-theme] body.cinema-app.soft-ui .my-primary {display:inline-flex;align-items:center;justify-content:center;gap:20px;min-height:48px;padding:12px 22px;border-radius:99px;background:var(--su-ink);color:var(--su-panel);font-size:13px}
+html[data-theme] body.cinema-app.soft-ui .my-storage-note {font-size:11px;line-height:1.8;color:var(--su-muted);margin:22px 3px 0}
+html[data-theme] body.cinema-app.soft-ui .my-request {display:block;padding:22px}
+html[data-theme] body.cinema-app.soft-ui .my-request p {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+html[data-theme] body.cinema-app.soft-ui .my-work-status {margin-top:26px;padding:20px 2px;border-top:1px solid var(--su-line)}
+html[data-theme] body.cinema-app.soft-ui .my-work-status h3 {font-size:16px;font-weight:500}
+html[data-theme] body.cinema-app.soft-ui .my-work-status p {font-size:12px;color:var(--su-muted);line-height:1.8;margin-top:10px}
+html[data-theme] body.cinema-app.soft-ui .my-space :is(a,button):focus-visible {outline:3px solid var(--su-accent);outline-offset:3px}
+.case-story-save-bar {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 25px;border-bottom:1px solid #e5e5df}
+.case-story-save-bar button {display:inline-flex;gap:10px;align-items:center;min-height:44px;padding:10px 18px;border:1px solid #d9d5e2;background:#fff;border-radius:99px;color:#514368;font-size:13px;cursor:pointer}
+.case-story-save-bar button[aria-pressed="true"] {background:#eeebf5;border-color:#b8adcc}
+.case-story-save-bar a {display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:12px;color:#716780}
+@media(max-width:359px){
+ html[data-theme] body.cinema-app.soft-ui .my-space-tabs a {font-size:12px;gap:3px}
+ html[data-theme] body.cinema-app.soft-ui .my-content-link {padding:15px;gap:12px}
+ html[data-theme] body.cinema-app.soft-ui .my-content-link>.my-thumb {width:58px;height:82px}
+ .case-story-save-bar {padding:14px 16px}
+}

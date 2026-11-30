@@ -1,0 +1,139 @@
+/* Product introduction → case → contextual experience. */
+html[data-theme] body.cinema-app.soft-ui .journey-home-note {text-align:center;font-size:12px;color:var(--su-muted);margin-top:32px}
+html[data-theme] body.cinema-app.soft-ui :is(.journey-product,.journey-mine) {color:var(--su-ink)}
+html[data-theme] body.cinema-app.soft-ui .journey-kicker {font-size:12px;letter-spacing:.08em;color:var(--su-accent);margin:0 0 16px}
+html[data-theme] body.cinema-app.soft-ui .journey-product-nav {position:sticky;top:80px;z-index:12;display:flex;gap:6px;width:max-content;max-width:100%;padding:5px;margin:0 0 24px;border:1px solid var(--su-line);border-radius:99px;background:color-mix(in srgb,var(--su-bg) 92%,transparent);backdrop-filter:blur(16px)}
+html[data-theme] body.cinema-app.soft-ui .journey-product-nav button {border:0;border-radius:99px;min-height:44px;padding:10px 24px;background:transparent;color:var(--su-muted);font-size:14px}
+html[data-theme] body.cinema-app.soft-ui .journey-product-nav button[aria-current] {background:var(--su-panel);color:var(--su-ink);box-shadow:0 2px 10px #29213008}
+html[data-theme] body.cinema-app.soft-ui .journey-product-intro {display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:50px;padding:14px 4px 45px;scroll-margin-top:150px;outline:none}
+html[data-theme] body.cinema-app.soft-ui .journey-product-copy h1 {font-size:48px;font-weight:550;line-height:1.2;margin:0 0 22px}
+html[data-theme] body.cinema-app.soft-ui .journey-product-copy h2 {font-size:25px;font-weight:450;line-height:1.5;letter-spacing:-.03em;margin-bottom:18px;max-width:18em;text-wrap:balance}
+html[data-theme] body.cinema-app.soft-ui .journey-product-copy>p:not(.journey-kicker) {font-size:15px;line-height:1.9;color:var(--su-muted);max-width:32em}
+html[data-theme] body.cinema-app.soft-ui .journey-product-visual {height:310px;position:relative;border-radius:32px;overflow:hidden;margin:0;background:var(--su-soft)}
+html[data-theme] body.cinema-app.soft-ui .journey-product-visual img {width:100%;height:100%;object-fit:cover}
+html[data-theme] body.cinema-app.soft-ui .journey-product-visual figcaption {position:absolute;bottom:16px;right:16px;font-size:10px;color:#fff;background:#2226;border-radius:99px;padding:5px 10px}
+html[data-theme] body.cinema-app.soft-ui :is(.journey-scenarios,.journey-highlights,.journey-contact,.journey-pricing-anchor) {scroll-margin-top:150px;outline:none}
+html[data-theme] body.cinema-app.soft-ui .journey-section-heading {padding:20px 4px 30px}
+html[data-theme] body.cinema-app.soft-ui .journey-section-heading h2 {font-size:34px;font-weight:500;line-height:1.4;margin-bottom:12px}
+html[data-theme] body.cinema-app.soft-ui .journey-section-heading>p:last-child {font-size:14px;color:var(--su-muted);line-height:1.8;max-width:42em}
+html[data-theme] body.cinema-app.soft-ui .journey-highlights {padding:0 0 60px}
+html[data-theme] body.cinema-app.soft-ui .journey-feature-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 42px;list-style:none;margin:0;padding:0 4px}
+html[data-theme] body.cinema-app.soft-ui .journey-feature-list li {display:flex;align-items:flex-start;gap:18px;padding:25px 0;border-top:1px solid var(--su-line);min-width:0}
+html[data-theme] body.cinema-app.soft-ui .journey-feature-list li>span {flex-shrink:0;font-size:13px;line-height:27px;color:var(--su-accent);font-variant-numeric:tabular-nums}
+html[data-theme] body.cinema-app.soft-ui .journey-feature-list h3 {font-size:20px;font-weight:500;line-height:1.5;margin:0 0 9px}
+html[data-theme] body.cinema-app.soft-ui .journey-feature-list p {font-size:14px;line-height:1.9;color:var(--su-muted);margin:0;max-width:30em}
+html[data-theme] body.cinema-app.soft-ui .journey-scenarios {padding-bottom:32px}
+html[data-theme] body.cinema-app.soft-ui .journey-case-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+html[data-theme] body.cinema-app.soft-ui .journey-case-card {display:block;min-width:0;background:var(--su-panel);border-radius:28px;overflow:hidden;color:var(--su-ink);border:1px solid #9a91a20e}
+html[data-theme] body.cinema-app.soft-ui .journey-case-cover {position:relative;aspect-ratio:1.5;overflow:hidden;background:var(--su-soft)}
+html[data-theme] body.cinema-app.soft-ui .journey-case-cover img {width:100%;height:100%;object-fit:cover;transition:transform .25s}
+html[data-theme] body.cinema-app.soft-ui .journey-case-cover>span {position:absolute;left:20px;top:20px;font-size:12px;color:#fff;background:#25212b60;padding:7px 12px;border:1px solid #ffffff55;border-radius:99px;backdrop-filter:blur(12px)}
+html[data-theme] body.cinema-app.soft-ui .journey-case-copy {padding:24px 26px}
+html[data-theme] body.cinema-app.soft-ui .journey-case-copy h3 {font-size:25px;font-weight:500;line-height:1.5;margin:0 0 8px}
+html[data-theme] body.cinema-app.soft-ui .journey-case-copy p {font-size:14px;line-height:1.8;color:var(--su-muted)}
+html[data-theme] body.cinema-app.soft-ui .journey-case-copy strong {display:flex;gap:14px;align-items:center;font-size:13px;font-weight:500;margin-top:20px;color:var(--su-accent)}
+html[data-theme] body.cinema-app.soft-ui .journey-case-copy svg {width:18px}
+html[data-theme] body.cinema-app.soft-ui .journey-footnote {font-size:12px;line-height:1.8;color:var(--su-muted);margin:22px 0}
+html[data-theme] body.cinema-app.soft-ui .journey-contact {text-align:center;border-radius:32px;padding:50px 24px;background:var(--su-panel)}
+html[data-theme] body.cinema-app.soft-ui .journey-contact h2 {font-size:32px;font-weight:500;margin-bottom:12px}
+html[data-theme] body.cinema-app.soft-ui .journey-contact p {font-size:14px;color:var(--su-muted);margin-bottom:24px}
+html[data-theme] body.cinema-app.soft-ui .journey-contact small {display:block;font-size:11px;color:var(--su-muted);margin-top:18px}
+html[data-theme] body.cinema-app.soft-ui .journey-mine {max-width:800px;margin:auto;padding:20px 0}
+html[data-theme] body.cinema-app.soft-ui .journey-mine h1 {font-size:40px;font-weight:500;margin-bottom:14px}
+html[data-theme] body.cinema-app.soft-ui .journey-mine header>p:last-child {font-size:15px;color:var(--su-muted)}
+html[data-theme] body.cinema-app.soft-ui .journey-profile {display:flex;align-items:center;gap:18px;margin:32px 0 42px;padding:25px;background:var(--su-panel);border-radius:28px}
+html[data-theme] body.cinema-app.soft-ui .journey-avatar {display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--su-soft);color:var(--su-accent)}
+html[data-theme] body.cinema-app.soft-ui .journey-profile strong {font-size:18px;font-weight:500}
+html[data-theme] body.cinema-app.soft-ui .journey-profile p {font-size:12px;color:var(--su-muted);margin-top:7px}
+html[data-theme] body.cinema-app.soft-ui .journey-mine>section {margin-bottom:32px}
+html[data-theme] body.cinema-app.soft-ui .journey-mine h2 {font-size:21px;font-weight:500;margin-bottom:16px;display:flex;gap:10px;align-items:center}
+html[data-theme] body.cinema-app.soft-ui .journey-mine h2>span {font-size:12px;color:var(--su-muted);background:var(--su-soft);border-radius:100%;min-width:24px;height:24px;display:grid;place-items:center}
+html[data-theme] body.cinema-app.soft-ui .journey-empty {display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;background:var(--su-panel);padding:32px 20px;border-radius:24px;color:var(--su-muted)}
+html[data-theme] body.cinema-app.soft-ui .journey-empty strong {font-size:16px;font-weight:500;color:var(--su-ink)}
+html[data-theme] body.cinema-app.soft-ui .journey-empty p {font-size:13px}
+html[data-theme] body.cinema-app.soft-ui .journey-empty a {min-height:44px;display:inline-flex;align-items:center;gap:12px;color:var(--su-accent);font-size:14px}
+html[data-theme] body.cinema-app.soft-ui .journey-drafts {display:grid;gap:12px}
+html[data-theme] body.cinema-app.soft-ui .journey-draft {display:flex;gap:20px;align-items:center;justify-content:space-between;padding:22px;background:var(--su-panel);border-radius:22px;min-width:0}
+html[data-theme] body.cinema-app.soft-ui .journey-draft strong {font-size:16px;font-weight:500;line-height:1.6;overflow-wrap:anywhere}
+html[data-theme] body.cinema-app.soft-ui .journey-draft p {font-size:12px;color:var(--su-muted);margin-top:6px}
+html[data-theme] body.cinema-app.soft-ui .journey-draft>span {display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:12px;color:var(--su-accent)}
+@media(max-width:700px){
+ html[data-theme] body.cinema-app.soft-ui .journey-product-nav {top:68px;margin-bottom:22px;gap:2px;padding:4px}
+ html[data-theme] body.cinema-app.soft-ui .journey-product-nav button {padding:9px 21px;font-size:13px}
+ html[data-theme] body.cinema-app.soft-ui .journey-product-intro {padding:0 0 24px;grid-template-columns:1fr;gap:22px;scroll-margin-top:136px}
+ html[data-theme] body.cinema-app.soft-ui .journey-product-copy .journey-kicker {font-size:11px;margin-bottom:12px}
+ html[data-theme] body.cinema-app.soft-ui .journey-product-copy h1 {font-size:34px;margin-bottom:16px}
+ html[data-theme] body.cinema-app.soft-ui .journey-product-copy h2 {font-size:22px;margin-bottom:13px;line-height:1.5}
+ html[data-theme] body.cinema-app.soft-ui .journey-product-copy>p:not(.journey-kicker) {font-size:14px;line-height:1.85}
+ html[data-theme] body.cinema-app.soft-ui .journey-product-visual {height:148px;border-radius:24px}
+ html[data-theme] body.cinema-app.soft-ui :is(.journey-scenarios,.journey-highlights,.journey-contact,.journey-pricing-anchor) {scroll-margin-top:136px}
+ html[data-theme] body.cinema-app.soft-ui .journey-section-heading {padding:16px 0 20px}
+ html[data-theme] body.cinema-app.soft-ui .journey-section-heading .journey-kicker {margin-bottom:12px}
+ html[data-theme] body.cinema-app.soft-ui .journey-section-heading h2 {font-size:25px;margin-bottom:10px}
+ html[data-theme] body.cinema-app.soft-ui .journey-highlights {padding-bottom:34px}
+ html[data-theme] body.cinema-app.soft-ui .journey-feature-list {grid-template-columns:minmax(0,1fr);gap:0;padding:0}
+ html[data-theme] body.cinema-app.soft-ui .journey-feature-list li {gap:15px;padding:19px 0}
+ html[data-theme] body.cinema-app.soft-ui .journey-feature-list h3 {font-size:18px;margin-bottom:7px}
+ html[data-theme] body.cinema-app.soft-ui .journey-feature-list p {font-size:13px;line-height:1.85}
+ html[data-theme] body.cinema-app.soft-ui .journey-scenarios {padding-bottom:16px}
+ html[data-theme] body.cinema-app.soft-ui .journey-case-grid {grid-template-columns:minmax(0,1fr);gap:22px}
+ html[data-theme] body.cinema-app.soft-ui .journey-case-copy {padding:22px}
+ html[data-theme] body.cinema-app.soft-ui .journey-case-copy h3 {font-size:23px}
+ html[data-theme] body.cinema-app.soft-ui .journey-case-copy p {font-size:13px}
+ html[data-theme] body.cinema-app.soft-ui .journey-contact h2 {font-size:26px}
+ html[data-theme] body.cinema-app.soft-ui .journey-home-note {font-size:11px}
+}
+@media(max-width:360px){
+ html[data-theme] body.cinema-app.soft-ui .journey-product-copy h1 {font-size:31px}
+ html[data-theme] body.cinema-app.soft-ui .journey-product-copy h2 {font-size:21px}
+ html[data-theme] body.cinema-app.soft-ui .journey-product-visual {height:132px}
+ html[data-theme] body.cinema-app.soft-ui .journey-feature-list li {gap:12px}
+}
+@media(prefers-reduced-motion:reduce){html[data-theme] body.cinema-app.soft-ui .journey-case-cover img {transition:none}}
+
+html[data-theme] body.cinema-app.soft-ui .case-visual {display:block;width:100%;height:100%;overflow:hidden}
+
+html[data-theme] body.cinema-app.soft-ui .journey-product-visual img {object-position:50% 25%}
+
+html[data-theme] body.cinema-app.soft-ui .journey-steps {display:flex;flex-wrap:wrap;gap:6px 10px;list-style:none;padding:0;margin:16px 0 0;font-size:13px;color:var(--su-accent)}
+.journey-steps li:not(:last-child)::after {content:' →';margin-inline-start:6px}
+html[data-theme] body.cinema-app.soft-ui .journey-uses {margin-top:10px;font-size:12px}
+.journey-workflow {scroll-margin-top:150px;outline:none}
+.journey-workflow > ol {list-style:none;padding:0;margin:0 0 32px;display:grid;gap:0 30px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.journey-workflow > ol > li {display:flex;gap:14px;padding:18px 0;border-top:1px solid var(--su-line)}
+.journey-workflow li span {color:var(--su-accent);font-variant-numeric:tabular-nums}
+.journey-workflow li h3 {font-size:17px;margin:0 0 6px}
+.journey-workflow li p {color:var(--su-muted);font-size:14px;line-height:1.75}
+@media(max-width:700px) {
+  html[data-theme] body.cinema-app.soft-ui .journey-product-nav {width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  html[data-theme] body.cinema-app.soft-ui .journey-product-nav button {padding:8px 0;font-size:13px;white-space:nowrap}
+  .journey-workflow {scroll-margin-top:136px}
+}
+.journey-materials {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html[data-theme] body.cinema-app.soft-ui .journey-materials figcaption {bottom:8px;right:8px;background:#222b}
+
+.journey-case-card:focus-visible {outline:3px solid var(--su-accent);outline-offset:3px}
+@media(max-width:700px) {
+  html[data-theme] body.cinema-app.soft-ui .journey-case-grid {gap:12px}
+  html[data-theme] body.cinema-app.soft-ui .journey-case-card {
+    display:grid;grid-template-columns:clamp(76px,24vw,132px) minmax(0,1fr);
+    gap:14px;padding:12px;border-radius:20px;align-items:stretch;
+  }
+  html[data-theme] body.cinema-app.soft-ui .journey-case-cover {aspect-ratio:auto;border-radius:12px}
+  html[data-theme] body.cinema-app.soft-ui .journey-case-cover img {position:absolute;inset:0}
+  html[data-theme] body.cinema-app.soft-ui .journey-case-copy {padding:4px 2px}
+  html[data-theme] body.cinema-app.soft-ui .journey-case-copy h3 {font-size:18px;line-height:1.4;margin:0 0 6px}
+  html[data-theme] body.cinema-app.soft-ui .journey-case-copy p {font-size:13px;line-height:1.6}
+  html[data-theme] body.cinema-app.soft-ui .journey-case-copy .journey-uses {font-size:12px;margin-top:6px}
+  html[data-theme] body.cinema-app.soft-ui .journey-case-copy strong {margin-top:9px;gap:4px;line-height:1.5}
+  .journey-case-copy strong svg {flex:none}
+}
+@media(max-width:700px) {
+  html[data-theme] body.cinema-app.soft-ui .journey-product-nav::before {
+    content:'';position:absolute;z-index:-1;inset:-10px -2px -4px;background:var(--su-bg);
+  }
+  html[data-theme] body.cinema-app.soft-ui .journey-product-nav::after {
+    content:'';position:absolute;inset:-1px;z-index:-1;border:1px solid var(--su-line);
+    background:var(--su-bg);border-radius:inherit;
+  }
+}

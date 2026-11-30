@@ -1,50 +1,127 @@
-import { useState, type ComponentType, type ReactNode } from 'react';
-import { businessName, businessApplications, productPresentations, publishedWorks, type Business, type PublishedWork } from './guangdang-data';
-import { isPublishedAndAuthorized } from './guangdang-guards';
-import { editorialPlans, editorialBenefits, editorialIntroductions } from './mobile-editorial-data';
-import { experiencePathFor } from './experience-navigation';
-import { bespokePricing } from './bespoke-pricing';
+import type { ComponentType, ReactNode } from 'react';
+import { asset, businessName, categoryById, type Business } from './guangdang-data';
+import { editorialIntroductions } from './mobile-editorial-data';
+import { caseStudies, hallCaseIds, bespokeCaseIds } from './case-studies';
+import CaseVisual from './CaseVisual';
 import BrandScenario from './BrandScenario';
 import ScenarioPlan from './ScenarioPlan';
 
 type ImageComponent = ComponentType<{ src: string; alt: string; className?: string; eager?: boolean }>;
-function Arrow() { return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>; }
-
-export function EditorialHome({ Image }: { Image: ImageComponent }) {
-  return <div className="ux-home">
-    <header className="ux-home-intro"><p>咣当 AI影像 · 面向品牌与机构</p><h1>AI 影像互动，<br/>与专属影片创作。</h1><p className="ux-home-description">先选你的需求，看看我们能怎样帮你。</p></header>
-    <section className="ux-service-choices" aria-label="选择你的项目需求">
-      <a className="ux-service-choice" data-testid="home-hall-entry" href="#/works?product=hall"><div className="ux-choice-copy"><span>AI影像馆</span><h2>做一场影像互动</h2><p>让客户、员工或活动观众<br/>拥有自己的主题短片。</p><strong>查看活动方案<Arrow/></strong></div><div className="ux-choice-image"><Image src={editorialIntroductions.hall.image} alt="AI影像互动概念示意" eager/><small>概念示意</small></div></a>
-      <a className="ux-service-choice" data-testid="home-bespoke-entry" href="#/works?product=bespoke"><div className="ux-choice-copy"><span>高定AI影像</span><h2>定制一部影片</h2><p>把人物、品牌或城市故事，<br/>交给团队策划与制作。</p><strong>查看定制方案<Arrow/></strong></div><div className="ux-choice-image"><Image src={editorialIntroductions.bespoke.image} alt="团队专属影片创作概念示意" eager/><small>概念示意</small></div></a>
+const products = {
+  hall: {
+    subtitle: '让每一次参与，都生成专属影像。',
+    definition: '为一场活动定制主题的 AI 影像互动产品。',
+    description: '一套主题模板，多种个性组合。活动方定主题，参与者用自己的照片和选择，生成以本人为主角的短片。通常在 60 秒以内，每个主题一般设置不超过三项选择。',
+    steps: ['活动方定主题', '参与者选内容、加照片', '生成个人短片'],
+    highlights: [
+      ['主题创意定制', '按活动目标设计故事、画面和品牌出现的时机。'],
+      ['个性化影像生成', '同一套模板里，参与者选的人物造型、地点或情节会进入自己的短片。'],
+      ['低门槛互动', '一张正面照片，加上几项选择，就能参与活动。'],
+      ['作品分享与品牌传播', '把产品、活动标识或主题寄语融入片尾，让参与者分享自己的版本。'],
+    ],
+    process: [
+      ['需求沟通', '确定活动目标、参与人群、规模和开放时间。'],
+      ['主题策划', '一起定故事、品牌呈现方式和参与者可以选择的内容。'],
+      ['模板制作', '制作素材和配置选项，测试不同组合的成片效果。'],
+      ['上线部署', '配置小程序或活动入口，完成发布前联调。'],
+      ['活动运营与传播', '组织参与者体验、领取和分享作品，汇集活动影像。'],
+    ],
+  },
+  bespoke: {
+    subtitle: '让真实的故事，成为值得珍藏的影像。',
+    definition: '从真实人物与资料出发的 AI 影片定制服务。',
+    description: '从照片、档案和采访出发，由编导梳理故事，团队完成影像制作、声音和后期，交付一部完整影片。',
+    steps: ['提供真实资料', '编导梳理故事', '团队制作成片'],
+    highlights: [
+      ['真实人物与故事', '采访当事人，对照照片、口述与档案，找出值得讲述的经历。'],
+      ['历史场景还原', '结合项目可用的深圳广电媒资、历史照片和街区资料设计 AI 重现画面，区分原始资料与创作画面。'],
+      ['专业团队交付', '从脚本、样段到配音、剪辑与调色，按观看场合确认交付版本。'],
+    ],
+    process: [
+      ['需求沟通', '确定讲谁的故事、给谁看，以及成片用途。'],
+      ['素材采集与故事梳理', '采访当事人，整理人物照片、视频、历史档案和时间线。'],
+      ['创意策划与脚本创作', '编导提出叙事结构和画面方案，与委托方确认脚本。'],
+      ['AI影像制作', '依照确认的资料完成人物设计、场景还原和动态画面。'],
+      ['专业后期与成片交付', '完成配音、配乐、剪辑和调色，审片后交付约定的版本。'],
+    ],
+  },
+};
+const sceneCards = {
+  brand: ['让参与者进入品牌故事，在自己的短片里体验新品。', '新品推广 · 品牌活动 · 城市形象传播', '红毯子弹时间'],
+  event: ['为现场观众设计一段亲自参与、可以带走的影像体验。', '展会互动 · 节庆体验 · 客户答谢会', '动漫节 IP 奇幻之旅'],
+  team: ['把员工的入职记忆、岗位和个人成绩拍进同一支短片。', '员工致敬 · 企业文化节 · 周年纪念', '平凡岗位，不凡的我'],
+  campus: ['让每位参与者用熟悉的地点和自己的话留下集体记忆。', '毕业季 · 校园活动 · 社群纪念', '我的青春毕业电影'],
+  person: ['从重要经历和人生转折中整理一部人物影片。', '银龄纪念 · 创业故事 · 生日回顾', ''],
+  family: ['把亲友、同学共同经历的时光连成一个故事。', '家族传承 · 同学聚会 · 恋爱纪念', ''],
+  enterprise: ['用企业档案和关键人物讲述一起走过的历程。', '创业历程 · 企业周年 · 团队故事', ''],
+  city: ['从一条街、一座村或一段地方史讲起，呈现时代变迁。', '城市记忆 · 地方文化 · 村史', ''],
+};
+const sections = [['overview', '产品介绍'], ['benefits', '核心亮点'], ['scenes', '场景启发'], ['try', '合作流程']];
+function Arrow(){return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>;}
+export function EditorialHome({Image}:{Image:ImageComponent}){
+ return <div className="ux-home">
+   <header className="ux-home-intro"><h1>你想如何创作影像？</h1></header>
+   <section className="ux-service-choices" aria-label="了解两类产品">
+     {(['hall', 'bespoke'] as const).map(business => {
+       const hall = business === 'hall';
+       return <a className="ux-service-choice" key={business} href={'#/' + business} data-testid={'home-' + business + '-entry'}>
+         <div className="ux-choice-copy"><h2>{businessName(business)}</h2>
+           <p>{hall ? '为活动定制主题，每位参与者用自己的照片和选择生成短片。' : '从照片、档案和采访出发，由专业团队为你定制一部完整影片。'}</p>
+           <strong>{hall ? '了解互动玩法' : '了解定制服务'}<Arrow/></strong>
+         </div>
+         <div className="ux-choice-image"><Image src={editorialIntroductions[business].image} alt={hall ? '主题互动创作参考' : '影片定制创作参考'} eager/></div>
+       </a>;
+     })}
+   </section>
+ </div>;
+}
+type ProductProps={business:Business;Image:ImageComponent;activeSection:string;onSection:(id:string)=>void;onSceneVisit:(id:string)=>void;inquiryTo:string};
+export function EditorialProduct({business, Image, activeSection, onSection, onSceneVisit, inquiryTo}:ProductProps) {
+  const hall = business === 'hall';
+  const product = products[business];
+  return <article className="journey-product" data-business={business}>
+    <nav className="journey-product-nav" aria-label="产品页面目录">
+      {sections.map(([id, name]) => <button type="button" key={id} aria-current={activeSection === id ? 'location' : undefined} onClick={() => onSection(id)}>{name}</button>)}
+    </nav>
+    <header className="journey-product-intro" id={business+'-overview'} data-nav-section="overview" tabIndex={-1}>
+      <div className="journey-product-copy"><h1>{businessName(business)}</h1><h2>{product.subtitle}</h2>
+        <p><strong>{product.definition}</strong>{product.description}</p>
+        <ol className="journey-steps" aria-label="产品使用方式">{product.steps.map(step => <li key={step}>{step}</li>)}</ol>
+      </div>
+      {hall ? <figure className="journey-product-visual"><Image src={editorialIntroductions.hall.image} alt="品牌主题互动画面参考" eager/><figcaption>产品概念示意</figcaption></figure> :
+        <div className="journey-materials">
+          <figure className="journey-product-visual"><Image src={asset('images/dongmen-history/dongmen-street-1920.webp')} alt="深圳东门街区资料照片" eager/><figcaption>资料示例 · 深圳东门</figcaption></figure>
+          <figure className="journey-product-visual"><Image src={editorialIntroductions.bespoke.image} alt="人物纪念片创作构图" eager/><figcaption>创作示意 · 人物影片</figcaption></figure>
+        </div>}
+    </header>
+    <section className="journey-highlights" id={business+'-benefits'} data-nav-section="benefits" tabIndex={-1}>
+      <div className="journey-section-heading"><h2>核心亮点</h2></div>
+      <ol className="journey-feature-list">{product.highlights.map(([title, detail]) => <li key={title}><div><h3>{title}</h3><p>{detail}</p></div></li>)}</ol>
     </section>
-    <div className="ux-home-trial"><span>想先看看用户如何参与？</span><a href={'#'+experiencePathFor('template','/works?product=hall')}>试试体验演示<Arrow/></a></div>
-  </div>;
-}
-
-type ProductProps = { business: Business; Image: ImageComponent; activeSection: string; onSection: (id: string) => void; onSceneVisit: () => void; inquiryTo: string };
-function SamplePlayer({ work }: { work: PublishedWork }) {
-  const [failed,setFailed]=useState(false);
-  return <article className="soft-sample">{failed?<p role="status">样品暂时无法播放，请稍后再试。</p>:<video controls playsInline preload="none" poster={work.media.poster} aria-label={work.title} onError={()=>setFailed(true)}><source src={work.media.src}/></video>}<h3>{work.title}</h3><span>正式样品</span></article>;
-}
-export function EditorialProduct({business,Image,onSceneVisit,inquiryTo}:ProductProps){
-  const hall=business==='hall';
-  const intro=editorialIntroductions[business];
-  const profile=productPresentations[business];
-  const ready=publishedWorks.filter(work=>work.business===business&&work.media.type==='video'&&isPublishedAndAuthorized(work));
-  return <article className="soft-product" data-business={business}>
-    <header className="soft-product-hero"><Image src={intro.image} alt={`${businessName(business)}产品概念图`} eager/><div className="soft-product-hero-copy"><p className="soft-kicker">{hall?'品牌活动 · 影像互动':'专属故事 · 团队创作'}</p><h1>{businessName(business)}</h1><p>{hall?'一个主题，每个人都是主角。':'让值得留下的故事，成为影像。'}</p></div><span className="soft-image-label">概念示意</span></header>
-    <div className="soft-product-body">
-      <section id={`${business}-overview`} data-nav-section="overview" className="soft-product-intro" tabIndex={-1}><p className="soft-kicker">{hall?'为活动而设计':'为你的需求而创作'}</p><h2>{intro.title}</h2><p>{hall?'品牌确定主题，用户参与表达，带走属于自己的影像纪念。':'收集需求与资料，沟通方案与报价，由团队完成策划、制作和交付。'}</p><div className="soft-actions"><a className="button" data-testid="product-primary-action" href={hall?'#/works?product=hall':'#'+inquiryTo}>{hall?'看看应用方案':'整理定制需求'}<Arrow/></a>{hall?<a className="soft-inline-link" data-testid="product-experience-link" href={'#'+experiencePathFor('template','/hall?section=benefits')}>体验一下<Arrow/></a>:<span className="soft-caption">按需求报价</span>}</div></section>
-      {!hall&&!ready.length?<div id="bespoke-benefits" className="soft-anchor" aria-hidden="true"/>:null}<section id={`${business}-scenes`} data-nav-section="scenes" className="soft-product-scenarios" tabIndex={-1}><div className="soft-section-heading soft-heading-row"><div><p className="soft-kicker">方案参考</p><h2>{hall?'把它用在你的活动里。':'从一个故事方向开始。'}</h2></div><a className="soft-inline-link" href={`#/works?product=${business}`}>全部方案<Arrow/></a></div><div className="soft-featured-grid">{businessApplications[business].slice(0,2).map(application=>{const plan=editorialPlans[application.categoryId];return <a className="soft-featured-plan" href={`#/category/${application.categoryId}`} key={application.categoryId} onClick={onSceneVisit}><Image src={plan.image} alt={plan.title+'方案参考'}/><div><span>方案示例</span><h3>{plan.title}</h3><Arrow/></div></a>;})}</div></section>
-      {hall?<section id="hall-benefits" data-nav-section="benefits" className="soft-play-section" tabIndex={-1}><p className="soft-kicker">统一体验中心</p><h2>选一个模板，<br/>或者加一点自己的想法。</h2><div className="soft-play-options"><a href={'#'+experiencePathFor('template','/hall?section=benefits')} data-testid="template-mode-entry"><span>01</span><div><h3>模板体验</h3><p>设定好了，选你喜欢的。</p></div><Arrow/></a><a href={'#'+experiencePathFor('custom','/hall?section=benefits')} data-testid="custom-mode-entry"><span>02</span><div><h3>自定义体验</h3><p>选择身份、场景，写下情节。</p></div><Arrow/></a></div><p className="soft-caption">当前为设定演示，照片仅在本机预览，生成暂未开放。</p></section>:<section id="bespoke-pricing" data-nav-section="pricing" className="soft-pricing" tabIndex={-1}><p className="soft-kicker">关于报价</p><h2>先聊需求，再定方案。</h2><p data-testid="bespoke-pricing" data-pricing-status={bespokePricing.status}>{bespokePricing.description}</p></section>}
-      {ready.length?<section className="soft-samples" id={hall?'hall-samples':'bespoke-benefits'}><h2>正式样品</h2>{ready.map(work=><SamplePlayer key={work.id} work={work}/>)}</section>:null}
-      <details className="soft-project-details"><summary>项目说明与准备资料<span aria-hidden="true">＋</span></summary><div className="soft-project-details-body"><h3>产品优势</h3>{editorialBenefits[business].map(item=><div key={item.title}><h4>{item.title}</h4><p>{item.description}</p></div>)}<h3>项目如何开展</h3><ol>{profile.workflow.map(step=><li key={step.title}><strong>{step.title}</strong><p>{step.description}</p></li>)}</ol><h3>准备资料</h3><ul>{profile.preparation.map(item=><li key={item}>{item}</li>)}</ul><p className="soft-caption">{profile.scopeNote}</p></div></details>
-      <section id={`${business}-try`} data-nav-section="try" className="soft-product-cta" tabIndex={-1}><h2>从你的项目出发。</h2><p>{hall?'告诉我们活动对象与想传递的主题。':'告诉我们影片用途与已有的故事资料。'}</p><a className="button" href={'#'+inquiryTo}>整理合作需求<Arrow/></a><p className="soft-caption">当前可整理、复制需求，尚未发送。</p></section>
-    </div>
+    <section className="journey-scenarios" id={business+'-scenes'} data-nav-section="scenes" tabIndex={-1}>
+      <div className="journey-section-heading"><h2>场景启发</h2></div>
+      <div className="journey-case-grid">{(hall ? hallCaseIds : bespokeCaseIds).map(id => {
+        const study = caseStudies[id];
+        const name = categoryById.get(id)!.title;
+        const [line, uses, example] = sceneCards[id];
+        return <a className="journey-case-card" key={id} id={'scene-card-'+id} href={'#/category/'+id} data-testid={'product-case-'+id} onClick={()=>onSceneVisit(id)}>
+          <div className="journey-case-cover"><CaseVisual Image={Image} src={study.image} sizes="(max-width: 700px) 24vw, (max-width: 1280px) 45vw, 570px" alt=""/></div>
+          <div className="journey-case-copy"><h3>{name}</h3><p>{line}</p><p className="journey-uses">{uses}</p>
+            <strong>{hall ? '查看玩法' : '查看案例'} · {example || study.title}<Arrow/></strong>
+          </div>
+        </a>;
+      })}</div><p className="journey-footnote">案例以创意方案和画面示意呈现。</p>
+    </section>
+    <section className="journey-workflow" id={business+'-try'} data-nav-section="try" tabIndex={-1}>
+      <div id={business+'-pricing'} className="journey-pricing-anchor"/>
+      <div className="journey-section-heading"><h2>合作流程</h2></div>
+      <ol>{product.process.map(([title, detail], index) => <li key={title}><span aria-hidden="true">{index + 1}</span><div><h3>{title}</h3><p>{detail}</p></div></li>)}</ol>
+      <div className="journey-contact"><h2>{hall ? '一起策划你的活动' : '聊聊你想讲的故事'}</h2>
+        <a className="button" href={'#'+inquiryTo}>{hall ? '整理活动需求' : '整理定制需求'}<Arrow/></a><small>可整理与复制需求，尚未发送给团队。</small>
+      </div>
+    </section>
   </article>;
 }
-
+// Historical components remain available for existing editorial integrations.
 type PlanProps={categoryId:string;experienceTo?:string;Image:ImageComponent;inquiryTo:string;relatedContent?:ReactNode};
-export function EditorialScenario({categoryId,Image,inquiryTo,experienceTo,relatedContent}:PlanProps){
-  return categoryId==='brand'?<BrandScenario Image={Image} inquiryTo={inquiryTo} experienceTo={experienceTo}/>:<ScenarioPlan categoryId={categoryId} Image={Image} inquiryTo={inquiryTo} experienceTo={experienceTo} relatedContent={relatedContent}/>;
-}
+export function EditorialScenario({categoryId,Image,inquiryTo,experienceTo,relatedContent}:PlanProps){return categoryId==='brand'?<BrandScenario Image={Image} inquiryTo={inquiryTo} experienceTo={experienceTo}/>:<ScenarioPlan categoryId={categoryId} Image={Image} inquiryTo={inquiryTo} experienceTo={experienceTo} relatedContent={relatedContent}/>;}
