@@ -24,7 +24,7 @@ export function experienceReturnFor(route: string) {
   const params = new URLSearchParams(splitRoute(route)[1]);
   const context = normalizeExperienceReturn(params.get('returnTo')) || (params.get('source') === 'brand' ? '/category/brand' : undefined);
   const to = context || '/works?product=hall';
-  const label = !context ? '查看活动方案' : to.startsWith('/category/') ? '返回方案详情' : to.startsWith('/hall') ? '返回AI影像馆' : to === '/works?product=hall' ? '返回活动方案' : '返回方案列表';
+  const label = !context ? '查看活动方案' : to.startsWith('/category/') ? '返回方案详情' : to.startsWith('/hall') ? '返回AI影像馆' : to === '/works?product=hall' ? '返回活动方案' : '返回立即体验';
   return { to, label };
 }
 

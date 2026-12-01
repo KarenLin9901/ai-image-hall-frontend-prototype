@@ -254,7 +254,7 @@ function renderPublicPage(route) {
       href:attributes.match(/href="([^"]*)"/)?.[1].replaceAll('&amp;','&'),
       text:body.replace(/<[^>]*>/g,''),
     }));
-    return {main,anchors,hrefs:anchors.map(anchor=>anchor.href).filter(Boolean)};
+    return {html,main,anchors,hrefs:anchors.map(anchor=>anchor.href).filter(Boolean)};
   } finally {
     if(previousWindow)Object.defineProperty(globalThis,'window',previousWindow);else delete globalThis.window;
     if(previousMatchMedia)Object.defineProperty(globalThis,'matchMedia',previousMatchMedia);else delete globalThis.matchMedia;
@@ -276,7 +276,7 @@ test('normal browsing exposes no legacy theme configuration or empty sample dest
   const routes=['/','/hall','/bespoke','/works',...data.categories.map(category=>'/category/'+category.id),'/samples/hall?preview=themes','/samples/bespoke'];
   for(const route of routes) {
     const {hrefs}=renderPublicPage(route);
-    assert.ok(!hrefs.some(href=>/^#\/(?:experience|theme)(?:[/?]|$)/.test(href)),route+': old configuration stays outside normal browsing');
+    if(route!=='/works') assert.ok(!hrefs.some(href=>/^#\/(?:experience|theme)(?:[/?]|$)/.test(href)),route+': old configuration stays outside normal browsing');
     assert.ok(!hrefs.some(href=>/^#\/samples(?:[/?]|$)/.test(href)),route+': no empty sample pages are promoted');
   }
 });
@@ -407,7 +407,7 @@ test('product definitions and concrete benefits come before scenario inspiration
   for(const business of ['hall','bespoke']) {
     const {main}=renderPublicPage('/'+business);
     const introduction=main.match(/<header class="journey-product-intro"[\s\S]*?<\/header>/)?.[0];
-    assert.ok(introduction);assert.match(introduction,business==='hall'?/AI 影像互动产品/:/AI 影片定制服务/);
+    assert.ok(introduction);assert.match(introduction,business==='hall'?/模板化影像互动产品/:/专属精品影像/);
     assert.doesNotMatch(introduction,/动漫节|员工关怀|校园毕业|城市文旅/);
     assert.ok(main.indexOf('journey-highlights')<main.indexOf('journey-scenarios'));
     const list=main.match(/<ol class="journey-feature-list">([\s\S]*?)<\/ol>/)?.[1];
@@ -444,4 +444,22 @@ test('consultation from a saved case keeps the path back to my space',()=>{
     const {anchors}=renderPublicPage('/cooperate?product='+business+'&source=application&direction='+id+'&origin=mine&tab='+tab);
     assert.equal(anchors.find(a=>a.text==='返回案例详情')?.href,'#/category/'+id+'?from=mine&tab='+tab);
   }
+});
+
+
+test('primary navigation connects experience and contact while home retains product introductions', () => {
+  const {html} = renderPublicPage('/');
+  const navigation = html.match(/<nav class="mobile-nav"[^>]*>([\s\S]*?)<\/nav>/)[1];
+  for (const [path,label] of [['/','首页'],['/works','立即体验'],['/cooperate','联系我们'],['/mine','我的']]) {
+    assert.ok(navigation.includes('href="#' + path + '"'));
+    assert.ok(navigation.includes('>' + label + '<'));
+  }
+  const library = renderPublicPage('/works');
+  for (const id of studyData.hallCaseIds) {
+    assert.ok(library.hrefs.some(href => href.startsWith('#/category/' + id + '?') && href.includes('section=experience')));
+  }
+  assert.equal(library.hrefs.filter(href => href.startsWith('#/experience/')).length, data.themeConfigurations.length);
+  assert.ok(library.hrefs.includes('#/works?view=published'));
+  const contact = renderPublicPage('/cooperate');
+  for (const business of ['hall','bespoke']) assert.ok(contact.hrefs.includes('#/cooperate?product=' + business + '&source=chooser'));
 });

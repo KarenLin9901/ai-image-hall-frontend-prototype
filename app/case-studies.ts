@@ -50,6 +50,7 @@ const theme = (name: string) => asset(`images/themes-v3/${name}-1920.webp`);
 
 // These four examples follow the H5 presentation in the second half of the supplied document.
 // They describe proposed activities, not delivered customer projects or live generation services.
+const scenarioPhoto = (id: number) => asset('images/guangdang/ref-' + id + '.png');
 const hallCases: Record<HallCaseId, CaseStudy> = {
   brand: {
     id: 'brand', business: 'hall', scene: '品牌传播',
@@ -76,7 +77,7 @@ const hallCases: Record<HallCaseId, CaseStudy> = {
     title: '动漫节 IP 奇幻之旅',
     subtitle: '穿越次元，成为故事主角。',
     intro: '从现实走进奇幻世界，与喜欢的动漫伙伴同框。选一处场景、一次互动，留下属于自己的冒险瞬间。',
-    image: reference(5),
+    image: scenarioPhoto(5),
     groups: [
       { id: 'partner', label: '我的动漫伙伴', options: ['星际领航员', '森林守护者', '古城探险家'], note: '此处用原创角色演示。活动可配置获授权的动漫角色及对应场景。' },
       { id: 'scene', label: '我的奇幻场景', options: [], dependsOn: 'partner', optionsByParent: {
@@ -85,10 +86,10 @@ const hallCases: Record<HallCaseId, CaseStudy> = {
       { id: 'interaction', label: '我的冒险故事', options: ['一起探索未知世界', '并肩寻找失落的宝藏'], customText: '写下你想和伙伴一起做的事' },
     ],
     frames: [
-      { title: '穿越次元', text: '从现实场景进入所选的动漫世界。', image: theme('festival') },
-      { title: '角色登场', text: '与选择的动漫伙伴同框，成为故事的一部分。', image: reference(5) },
-      { title: '奇幻互动', text: '把选定或写下的冒险情节安排进相遇后的互动段落。', image: theme('festival') },
-      { title: '专属定格', text: '与动漫伙伴共同完成高光画面，留下奇幻记忆。', image: reference(5) },
+      { title: '穿越次元', text: '从现实场景进入所选的动漫世界。', image: scenarioPhoto(5) },
+      { title: '角色登场', text: '与选择的动漫伙伴同框，成为故事的一部分。', image: scenarioPhoto(4) },
+      { title: '奇幻互动', text: '把选定或写下的冒险情节安排进相遇后的互动段落。', image: scenarioPhoto(5) },
+      { title: '专属定格', text: '与动漫伙伴共同完成高光画面，留下奇幻记忆。', image: scenarioPhoto(4) },
     ],
     brandLine: '活动主题与 IP 呈现按项目确认；实际使用须有相应素材授权。',
     usage: '动漫节主办方希望观众能进入角色的世界，留下一段现场互动纪念。',
@@ -100,7 +101,7 @@ const hallCases: Record<HallCaseId, CaseStudy> = {
     title: '平凡岗位，不凡的我',
     subtitle: '每一份努力，都值得被看见。',
     intro: '从入职领到第一张工牌，到在岗位上做出成绩，用一支 30–60 秒的短片讲述员工和企业一起成长的经历。',
-    image: reference(6),
+    image: scenarioPhoto(6),
     groups: [
       { id: 'year', label: '我的入职年份', options: [], year: true, note: '填写四位年份。正式活动可按企业成立年份限定范围。' },
       { id: 'role', label: '我的岗位角色', options: ['技术研发', '市场营销', '一线生产', '客户服务', '管理人员'] },
@@ -126,7 +127,7 @@ const hallCases: Record<HallCaseId, CaseStudy> = {
     title: '我的青春毕业电影',
     subtitle: '把青春留在这里。',
     intro: '走过熟悉的校园，回看奋斗、友情与热烈青春。在毕业之前，给自己留下一部青春电影。',
-    image: theme('campus-memory'),
+    image: scenarioPhoto(7),
     groups: [
       { id: 'place', label: '我的校园记忆', options: ['教学楼', '图书馆', '操场', '宿舍', '食堂', '校园林荫道', '校园标志性建筑'] },
       { id: 'story', label: '我的青春片段', options: ['图书馆备考', '球场挥汗', '宿舍夜谈', '社团排练', '与朋友漫步校园'] },
@@ -135,7 +136,7 @@ const hallCases: Record<HallCaseId, CaseStudy> = {
     frames: [
       { title: '校园记忆', text: '从选择的校园地点展开，回到熟悉的环境。', image: reference(7) },
       { title: '青春故事', text: '按所选故事，呈现奋斗时光、好友相伴或热烈青春。', image: theme('campus-memory') },
-      { title: '毕业时刻', text: '最后一帧以字幕呈现毕业生选填的寄语原句。', image: theme('campus-memory') },
+      { title: '毕业时刻', text: '最后一帧以字幕呈现毕业生选填的寄语原句。', image: scenarioPhoto(7) },
     ],
     brandLine: '学校确认校园名称与毕业季标识。个人寄语作为片尾字幕。',
     usage: '学校希望每位毕业生都有一段带着个人校园记忆的毕业影像。',
@@ -187,13 +188,14 @@ function bespokeCase(id: 'person' | 'family' | 'enterprise' | 'city'): CaseStudy
   const plan = editorialPlans[id];
   const detail = bespokeScenarioPlans[id];
   const copy = bespokeCopy[id];
-  const images = [detail.visuals.hero.src, detail.visuals.detail.src, detail.visuals.detail.src, detail.visuals.outcome.src];
+  const opening = scenarioPhoto({person:8, family:9, enterprise:10, city:11}[id]);
+  const images = [opening, detail.visuals.detail.src, detail.visuals.outcome.src, opening];
   return {
     id, business: 'bespoke', scene: copy.scene,
     title: plan.title,
     subtitle: detail.lead,
     intro: copy.intro,
-    image: detail.visuals.hero.src,
+    image: opening,
     groups: [],
     frames: detail.narrative.map((frame, index) => ({ title: frame.title, text: copy.frames[index], image: images[index % images.length] })),
     brandLine: copy.brandLine,

@@ -47,7 +47,7 @@ function inquiryContext(route:string){
  const filter=params.get('filter');
  const originQuery=origin==='mine'?'?from=mine&tab='+(params.get('tab')==='experience'?'experience':'saved'):origin==='solutions'?'?from=solutions'+(filter==='hall'||filter==='bespoke'?'&filter='+filter:''):'';
  const returnTo=source==='mine'?'/mine?tab=requests':source==='experience'&&experienceRoute?experienceRoute:source==='solutions'&&business?'/works?product='+business:source==='chooser'?'/cooperate':source==='samples'&&business?'/samples/'+business+(direction?'?category='+direction.id:''):source==='theme'&&theme?experiencePath(theme.categoryId,theme.id):source==='application'&&direction?'/category/'+direction.id+originQuery+(section==='experience'?(originQuery?'&':'?')+'section=experience':''):business?'/'+business+'?section='+section+(requestedSection===section?'&restore=1':''):'/';
- const returnLabel=source==='mine'?'返回我的需求':source==='experience'?'返回体验演示':source==='solutions'?(business==='hall'?'返回活动方案':'返回定制方案'):source==='chooser'?'返回合作需求':source==='samples'?'返回样片专区':source==='theme'?'返回主题配置':source==='application'?(section==='experience'?'返回主题体验':'返回案例详情'):business?'返回'+businessName(business):'返回首页';
+ const returnLabel=source==='mine'?'返回我的需求':source==='experience'?'返回体验演示':source==='solutions'?(business==='hall'?'返回活动方案':'返回定制方案'):source==='chooser'?'返回联系我们':source==='samples'?'返回样片专区':source==='theme'?'返回主题配置':source==='application'?(section==='experience'?'返回主题体验':'返回案例详情'):business?'返回'+businessName(business):'返回首页';
  const plan=(source==='application'||source==='experience'||source==='mine')&&direction&&!theme?getCaseStudy(direction.id):undefined;
  return {business,direction,theme,plan,section,source,returnTo,returnLabel,key:[business||'all',direction?.id||'',theme?.id||''].join(':')};
 }
@@ -348,6 +348,8 @@ function rememberConfigurationSource(memory:BrowsingMemory,next:string,from:stri
   memory.configurationReturns[configuration.id]={to:from,label:'返回场景方案'};
  }else if(parts[0]==='theme'&&parts.length===3&&/^(0|[1-9]\d*)$/.test(parts[2])&&Boolean(category?.themes[Number(parts[2])])&&category?.id===configuration.categoryId){
   memory.configurationReturns[configuration.id]={to:from,label:'返回主题详情'};
+ }else if(parts[0]==='works'){
+  memory.configurationReturns[configuration.id]={to:from,label:'返回立即体验'};
  }else if(parts[0]==='samples'&&parts.length===2&&parts[1]==='hall'){
   memory.configurationReturns[configuration.id]={to:from,label:'返回主题配置预览'};
  }else if(!memory.configurationReturns[configuration.id]){
@@ -475,9 +477,16 @@ export default function Guangdang(){
  }
  const path=route.split('?')[0];const parts=path.split('/').filter(Boolean);const c=categoryById.get(parts[1]||'');
  const configuration=configurationForRoute(route);
- const routeBusiness=path==='/hall'||path==='/experience-center'||parts[0]==='experience'?'hall':path==='/bespoke'?'bespoke':c?.business||(path==='/works'?(new URLSearchParams(route.split('?')[1]||'').get('product')==='bespoke'?'bespoke':'hall'):path.startsWith('/cooperate')?inquiryContext(route).business:parts[0]==='samples'?parts[1]:undefined);
- const active=path==='/'?'home':path==='/mine'?'mine':routeBusiness;
- const navigation=[{id:'home',icon:'home',title:'首页',to:'/'},{id:'hall',icon:'play',title:'AI影像馆',to:'/hall'},{id:'bespoke',icon:'spark',title:'AI高定影像',to:'/bespoke'},{id:'mine',icon:'mine',title:'我的',to:'/mine'}] as const;
+ const entryOrigin = new URLSearchParams(route.split('?')[1]).get('from');
+ const active = path === '/mine' || entryOrigin === 'mine' ? 'mine'
+  : path === '/cooperate' ? 'contact'
+  : path === '/' || path === '/hall' || path === '/bespoke' || (parts[0] === 'category' && entryOrigin !== 'solutions') ? 'home' : 'library';
+ const navigation=[
+  {id:'home',icon:'home',title:'首页',to:'/'},
+  {id:'library',icon:'play',title:'立即体验',to:'/works'},
+  {id:'contact',icon:'cooperate',title:'联系我们',to:'/cooperate'},
+  {id:'mine',icon:'mine',title:'我的',to:'/mine'},
+ ] as const;
  const routeParams=new URLSearchParams(route.split('?')[1]||'');
  const returnFilter=routeParams.get('filter');
  const solutionReturn='/works'+(returnFilter==='hall'||returnFilter==='bespoke'?'?product='+returnFilter:'');
@@ -485,7 +494,7 @@ export default function Guangdang(){
  const sampleBack=sampleCategory && sampleCategory.business===parts[1]?{to:'/category/'+sampleCategory.id,label:'返回方案详情'}:{to:'/'+parts[1],label:'返回'+businessName(parts[1] as Business)};
  const centerBack=experienceReturnFor(route);
  const hasCenterReturn=Boolean(normalizeExperienceReturn(routeParams.get('returnTo'))||routeParams.get('source')==='brand');
- const showBack=parts.length>0&&!['/works','/hall','/bespoke','/mine'].includes(path)&&(path!=='/cooperate'||Boolean(inquiryContext(route).business))&&(path!=='/experience-center'||hasCenterReturn);
+ const showBack=parts.length>0&&!['/works','/mine'].includes(path)&&(path!=='/cooperate'||Boolean(inquiryContext(route).business))&&(path!=='/experience-center'||hasCenterReturn);
  const centerCategory=categoryById.get(centerBack.to.split('?')[0].split('/')[2]||'');
  const centerOrigin=new URLSearchParams(centerBack.to.split('?')[1]||'');
  const centerMode=routeParams.get('mode');
@@ -493,10 +502,10 @@ export default function Guangdang(){
  const centerInquiry=inquiryPath('hall',{source:'experience',experienceReturn:centerExperience,...(centerCategory?.business==='hall'?{direction:centerCategory.id,origin:centerOrigin.get('from')||'',filter:centerOrigin.get('filter')||''}:{})});
  const pageBack=path==='/experience-center'?centerBack
   :path==='/cooperate'?{to:inquiryContext(route).returnTo,label:inquiryContext(route).returnLabel}
-  :path==='/hall'||path==='/bespoke'?{to:'/works?product='+path.slice(1),label:path==='/hall'?'返回活动方案':'返回定制方案'}
+  :path==='/hall'||path==='/bespoke'?{to:'/',label:'返回首页'}
   :parts[0]==='samples'?sampleBack
   :parts[0]==='theme'?{to:'/category/'+c?.id,label:'返回方案详情'}
-  :parts[0]==='category'?(routeParams.get('from')==='mine'?{to:'/mine?tab='+(routeParams.get('tab')==='experience'?'experience':'saved'),label:routeParams.get('tab')==='experience'?'返回我的体验':'返回灵感收藏'}:routeParams.get('from')==='solutions'?{to:solutionReturn,label:'返回方案列表'}:{to:c?'/'+c.business+'?section=applications&case='+c.id:'/',label:'返回'+businessName(c?.business||'hall')})
+  :parts[0]==='category'?(routeParams.get('from')==='mine'?{to:'/mine?tab='+(routeParams.get('tab')==='experience'?'experience':'saved'),label:routeParams.get('tab')==='experience'?'返回我的体验':'返回灵感收藏'}:routeParams.get('from')==='solutions'?{to:solutionReturn,label:'返回立即体验'}:{to:c?'/'+c.business+'?section=applications&case='+c.id:'/',label:'返回'+businessName(c?.business||'hall')})
   :parts[0]==='experience'&&configuration?memory.current.configurationReturns[configuration.id]||{to:'/samples/hall?preview=themes',label:'返回主题配置预览'}
   :{to:'/',label:'返回首页'};
  let page:ReactNode;
@@ -508,6 +517,11 @@ export default function Guangdang(){
  else if(parts[0]==='theme'&&parts.length===3&&/^(0|[1-9]\d*)$/.test(parts[2])&&c&&c.themes[Number(parts[2])])page=<Detail key={route} category={c} themeIndex={Number(parts[2])} route={route}/>;
  else if(parts[0]==='experience'&&configuration)page=<Experience key={configuration.id} theme={configuration} draft={memory.current.draft?.themeId===configuration.id?memory.current.draft.value:undefined} onDraftChange={rememberDraft}/>;
  else if(path==='/works')page=<SolutionGallery route={route} view={memory.current.solutionViews[route]||(memory.current.solutionViews[route]={scroll:0})} Image={Picture} MediaDisplay={MediaDisplay}/>;
+ else if(path==='/cooperate' && !inquiryContext(route).business && !routeParams.has('source'))page=<section className="contact-hub"><h1>联系我们</h1><p>选择合作方向，整理需求后可复制给项目对接人。</p>
+   <div className="contact-choices">
+    <LinkButton to={inquiryPath('hall',{source:'chooser'})} className="journey-case-card"><h2>活动互动合作</h2><p>为品牌、展会或员工活动定制互动主题。</p><strong>整理活动需求 →</strong></LinkButton>
+    <LinkButton to={inquiryPath('bespoke',{source:'chooser'})} className="journey-case-card"><h2>专属影片定制</h2><p>用人物采访、家庭照片或历史资料讲述故事。</p><strong>整理定制需求 →</strong></LinkButton>
+   </div><p>咨询接收渠道待开通。已填写的需求可在「我的」中继续完善。</p></section>;
  else if(path==='/cooperate'){const context=inquiryContext(route);page=<Cooperation key={route} route={route} draft={memory.current.inquiryDrafts[context.key]} themeChoices={context.theme&&memory.current.draft?.themeId===context.theme.id?memory.current.draft.value.choices:undefined} onDraftChange={(key,value)=>{memory.current.inquiryDrafts[key]=value;}}/>;}
  else if(path==='/mine')page=<MySpace route={route} drafts={caseDrafts} caseOrder={caseOrder} inquiries={memory.current.inquiryDrafts} savedIds={savedIds} persistent={savedPersistent} onUnsave={toggleSaved} Image={Picture} inquiryLink={key=>{const [business,id,theme]=key.split(':');return business==='hall'||business==='bespoke'?inquiryPath(business,{source:'mine',direction:id||undefined,theme:theme||undefined}):'/cooperate?source=mine';}}/>;
  else page=<><Empty title="暂时没有这个页面">这个入口可能已经更新，可以返回首页重新探索。</Empty><LinkButton to="/">返回首页</LinkButton></>;
