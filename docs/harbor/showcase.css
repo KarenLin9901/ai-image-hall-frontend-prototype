@@ -1,0 +1,1023 @@
+.showcaseOpen {
+  --lime: #daff49;
+  --gold: var(--lime);
+  background: #0d0e10;
+}
+.showcaseOpen #header {
+  border: 0;
+}
+.showcaseOpen #header :is(.top, .phoneHead) {
+  display: none;
+}
+.cinema {
+  --pad: max(5vw, (100vw - 1440px)/2);
+  overflow: clip;
+  padding-bottom: var(--dock, 0px);
+  --lime: #dfff2e;
+  background: #0c0d0e;
+}
+.phone .cinema {
+  --pad: 18px;
+}
+.cinemaNav,
+.heroInfo,
+.cinemaFoot,
+.reelSection,
+.cinema #examples > .reelTag {
+  margin-inline: var(--pad);
+}
+.cinemaNav,
+.wideNav,
+.cityMark,
+.reelHeading,
+.reelArrows,
+.filmCaption,
+.heroInfo,
+.heroActions,
+.cinemaFoot,
+.filmTabs,
+.caseShelf article a,
+.cinemaPlayer > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cinemaNav {
+  padding-top: calc(24px + env(safe-area-inset-top, 0px));
+  position: relative;
+  z-index: 2;
+}
+.cinemaNav .brand,
+.cinemaNav .wideNav > *,
+.filmMenu,
+.cityMark,
+.filmMotion {
+  font-size: 14px;
+  padding: 0 16px;
+  min-height: 42px;
+  background: #10101280;
+  backdrop-filter: blur(15px);
+  border-radius: 10px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cinemaNav .brand {
+  font-size: 18px;
+  gap: 6px;
+  padding: 0 12px;
+}
+.cinemaNav .brand img {
+  width: 27px;
+  height: 27px;
+}
+.cinemaNav .brand span,
+.cinemaNav .filmMenu {
+  display: none;
+}
+.cityMark {
+  margin-left: auto;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+.cityMark i,
+.reelTag:before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--lime);
+  border-radius: 100%;
+}
+.cinemaNav .wideNav > *:hover,
+.filmTabs button[aria-pressed="true"] {
+  background: white;
+  color: #111;
+}
+#filmNav {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  background: #131314f2;
+  backdrop-filter: blur(20px);
+  padding: 10px;
+  border-radius: 16px;
+  min-width: 174px;
+  box-shadow: 0 20px 40px #0005;
+}
+#filmNav > * {
+  display: block;
+  text-align: left;
+  width: 100%;
+  padding: 11px 16px;
+  border-bottom: 1px solid #ffffff21;
+}
+#filmNav > *:last-child {
+  border: 0;
+}
+.heroInfo {
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 0 84px;
+}
+.reelTag {
+  font-size: 12px;
+  letter-spacing: 0.17em;
+  font-weight: 650;
+  color: var(--lime);
+  line-height: 1.4;
+}
+.reelTag:before {
+  margin-right: 0.8em;
+  vertical-align: 0.1em;
+}
+.cinema .heroInfo h1 {
+  font-size: clamp(70px, 8.6vw, 155px);
+  line-height: 1.12;
+  letter-spacing: -0.067em;
+  font-weight: 850;
+  margin: 15px 0 18px;
+  color: #fff;
+}
+.heroInfo em {
+  font-family: Arial, sans-serif;
+  font-style: normal;
+  -webkit-text-stroke: 0.023em currentColor;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+}
+.heroInfo p {
+  margin: 0;
+  color: #fffc;
+  font-size: 17px;
+  letter-spacing: 0.07em;
+}
+.filmPrimary,
+.heroWatch,
+.reelArrows button,
+.filmTabs button,
+.filmMotion,
+.reelTrack button span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 99px;
+  white-space: nowrap;
+  min-height: 46px;
+  padding: 0 20px;
+  font-size: 15px;
+  font-weight: 650;
+}
+.filmPrimary,
+.filmPrimary:hover {
+  color: #121308;
+  background: var(--lime);
+}
+
+.heroWatch {
+  background: #f7f6ef;
+  color: #101012;
+}
+.heroWatch small {
+  font-weight: 500;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.heroWatch:hover,
+.filmPrimary:hover {
+  box-shadow: 0 0 0 3px #ffffff40;
+}
+.reelSection {
+  padding: 64px 0;
+}
+.reelHeading {
+  margin: 14px 0 0;
+  justify-content: space-between;
+}
+.cinema .reelHeading h2 {
+  font-size: clamp(30px, 3.4vw, 54px);
+  margin: 0;
+  line-height: 1.25;
+  letter-spacing: -0.045em;
+}
+.reelHeading sup {
+  font: 600 0.39em Arial;
+  letter-spacing: 0;
+  color: var(--lime);
+  vertical-align: top;
+  display: inline-block;
+  padding: 4px 0 0 0.55em;
+}
+.cinema .reelHint {
+  margin: 12px 0 28px;
+  font-size: 15px;
+  color: #b7b8b9;
+}
+.filmGallery,
+#examples,
+.cinemaFoot {
+  border-top: 1px solid var(--line);
+}
+.reelArrows {
+  gap: 7px;
+}
+.reelArrows button,
+.filmTabs button {
+  color: #e6e6e6;
+  border: 1px solid #ffffff35;
+  min-height: 41px;
+  min-width: 41px;
+  font-weight: 500;
+  font-size: 14px;
+}
+.reelArrows button {
+  border-radius: 9px;
+  padding: 0;
+}
+.reelArrows button:hover {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+.filmTabs {
+  margin: 22px 0;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.filmTabs button {
+  padding: 0 18px;
+}
+.reelTrack {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 14px;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.reelTrack::-webkit-scrollbar {
+  display: none;
+}
+.reelTrack button {
+  position: relative;
+  overflow: hidden;
+  background: #1f2021;
+  width: 100%;
+  display: block;
+}
+.reelTrack button img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.35s;
+}
+.reelTrack button:hover img {
+  transform: scale(1.03);
+}
+.reelTrack button span {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: #05050699;
+  color: white;
+  font-size: 12px;
+  gap: 6px;
+  min-height: 26px;
+  padding: 0 9px;
+  backdrop-filter: blur(10px);
+}
+.filmGallery {
+  --tile: min(36vw, 398px);
+}
+.filmGallery .reelTrack {
+  padding-inline: calc((100% - var(--tile)) / 2);
+}
+.filmGallery .reelTrack button {
+  scroll-snap-align: center;
+  flex: 0 0 var(--tile);
+  aspect-ratio: 3/4;
+  opacity: 0.45;
+  border-radius: 14px;
+  transition:
+    border-radius 0.35s,
+    opacity 0.35s;
+}
+.filmGallery .reelTrack .inFocus {
+  opacity: 1;
+  border-radius: 999px;
+}
+.filmGallery .reelTrack button span {
+  bottom: 11%;
+  right: 50%;
+  transform: translateX(50%);
+  font-size: 14px;
+  min-height: 40px;
+  padding-inline: 14px;
+  border: 1px solid #fff5;
+  opacity: 0;
+}
+.filmGallery .reelTrack button.inFocus span {
+  opacity: 1;
+}
+.reelTrack button:focus-visible {
+  outline-offset: -4px;
+}
+.filmCaption,
+.cinemaPlayer > div {
+  margin: 18px auto 0;
+  justify-content: space-between;
+  max-width: 520px;
+}
+:is(.filmCaption, .cinemaPlayer) span {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+:is(.filmCaption, .cinemaPlayer) small,
+.caseShelf article small {
+  font-size: 14px;
+  color: #b7b7b7;
+}
+.filmCaption strong,
+.caseShelf strong {
+  font-size: 18px;
+  font-weight: 600;
+}
+.filmCaption .filmPrimary,
+.cinemaPlayer .filmPrimary {
+  padding: 0 16px;
+  font-size: 14px;
+}
+#examples {
+  padding-top: 64px;
+}
+.caseShelf {
+  padding: 0 0 50px;
+}
+.caseShelf .reelHeading {
+  margin-bottom: 22px;
+}
+.caseShelf .reelHeading h2 {
+  font-size: clamp(26px, 2.5vw, 39px);
+}
+.caseShelf article {
+  min-width: 0;
+  flex: 0 0 calc((100% - 28px) / 3);
+  scroll-snap-align: start;
+}
+.caseShelf article a {
+  margin: 13px 0 4px;
+  justify-content: space-between;
+}
+.caseShelf article a svg {
+  color: var(--lime);
+}
+.caseShelf article button {
+  border-radius: 10px;
+  aspect-ratio: 16/10;
+}
+.cinemaFoot {
+  font-size: 14px;
+  color: #ccc;
+  padding: 26px 0 40px;
+  justify-content: space-between;
+}
+.cinemaFoot span {
+  color: white;
+  font-weight: 700;
+}
+.cinemaFoot a {
+  color: var(--lime);
+}
+dialog:has(.cinemaPlayer) {
+  background: #121314;
+  overflow: hidden;
+}
+.cinemaPlayer video {
+  max-height: calc(90dvh - 88px);
+  margin: auto;
+  min-width: min(76vw, 320px);
+  object-fit: contain;
+  background: black;
+}
+.cinemaPlayer > div {
+  padding: 12px 14px;
+  margin-top: 0;
+}
+@media (max-width: 1020px) {
+  .heroInfo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 26px;
+  }
+}
+.phone .cityMark,
+.phone .wideNav {
+  display: none;
+}
+.phone .cinemaNav {
+  justify-content: space-between;
+  padding-top: calc(14px + var(--topInset));
+}
+.phone .cinemaNav .filmMenu {
+  display: flex;
+  width: 42px;
+  padding: 0;
+}
+.phone .heroInfo {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding-bottom: max(74px, calc(61px + var(--foot)));
+}
+.phone .cinema .cinemaHero h1:not(.clip h1) {
+  font-size: clamp(54px, 16vw, 78px);
+  margin: 12px 0 10px;
+}
+.phone .reelTag {
+  font-size: 11px;
+}
+.phone .heroInfo p {
+  font-size: 15px;
+}
+.phone .heroActions {
+  gap: 9px;
+}
+.phone .heroActions button {
+  font-size: 14px;
+  padding: 0 16px;
+  gap: 7px;
+  min-height: 47px;
+}
+.phone .reelSection {
+  padding: 38px 0;
+}
+.phone .reelHeading h2 {
+  font-size: 28px;
+  line-height: 1.25;
+  margin: 0;
+}
+.phone .reelHint {
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+.phone .reelHeading {
+  margin-top: 9px;
+}
+.phone .filmGallery {
+  --tile: min(calc(var(--device) * 0.72), 315px);
+}
+.phone .reelTrack {
+  margin-inline: calc(-1 * var(--pad));
+  gap: 10px;
+}
+.phone .filmGallery .reelTrack {
+  padding-inline: calc((var(--device) - var(--tile)) / 2);
+}
+.phone .filmGallery .reelTrack button {
+  aspect-ratio: 2/3;
+}
+.phone .filmTabs {
+  margin: 16px 0 22px;
+}
+.phone .filmTabs button {
+  font-size: 14px;
+  min-height: 40px;
+}
+.phone .filmCaption strong {
+  font-size: 16px;
+}
+.phone #examples {
+  padding-top: 36px;
+  margin-inline: var(--pad);
+}
+.phone .caseShelf {
+  padding: 0 0 32px;
+  margin: 0;
+}
+.phone #examples > .reelTag {
+  margin-inline: 0;
+}
+.phone .caseShelf .reelHeading {
+  margin-bottom: 16px;
+}
+.phone .caseShelf .reelHeading h2 {
+  font-size: 22px;
+}
+.phone .caseShelf article {
+  flex-basis: 82%;
+}
+.phone .caseShelf .reelTrack {
+  padding: 0 var(--pad);
+  scroll-padding-inline: var(--pad);
+}
+.phone .cinemaFoot {
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+@media (max-width: 360px) {
+  .phone .cinema {
+    --pad: 14px;
+  }
+  .phone .heroActions button {
+    padding: 0 12px;
+  }
+  .phone .heroWatch small {
+    display: none;
+  }
+  .phone .filmTabs button {
+    padding: 0 14px;
+  }
+  .phone .filmCaption strong {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinema * {
+    transition: none !important;
+  }
+}
+@media (max-width: 950px) {
+  .cinemaNav .cityMark {
+    display: none;
+  }
+}
+
+/* The entire opening stays in one viewport as its edges close around the port. */
+.harborIntro {
+  height: 215svh;
+  position: relative;
+}
+.cinemaHero {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 440px;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  justify-content: space-between;
+  --crop: 0;
+  --fade: 1;
+  --reveal: 0;
+  --window: min(32vw, 43svh);
+  --height: 72%;
+  background: #0c0d0e;
+}
+.harborScreen,
+.harborScreen > *,
+.harborScreen::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  object-fit: cover;
+  border-radius: 0;
+}
+.harborScreen {
+  z-index: -1;
+  clip-path: inset(
+    calc((100% - var(--height)) * var(--crop) / 2)
+      calc((100% - var(--window)) * var(--crop) / 2) round
+      calc(52svh * var(--crop))
+  );
+}
+.harborScreen video {
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.harborScreen video.playing {
+  opacity: 1;
+}
+.harborScreen::after {
+  content: "";
+  opacity: var(--fade);
+  background:
+    linear-gradient(
+      0deg,
+      #080704db,
+      rgba(25, 18, 12, 0.45) 24%,
+      transparent 56%,
+      #21170933
+    ),
+    linear-gradient(38deg, #08060070, transparent 57%);
+}
+.cinemaHero :is(.heroInfo, .cinemaNav, .heroBase) {
+  opacity: var(--fade);
+}
+.cinemaHero.shrunk :is(.heroInfo, .cinemaNav, .heroBase) {
+  visibility: hidden;
+}
+.heroInfo p {
+  display: flex;
+  gap: 1.7em;
+  color: #fffd;
+  font-weight: 500;
+  font-size: 14px;
+}
+.heroInfo p span:before {
+  content: "+";
+  font-family: Arial;
+  margin-right: 0.38em;
+  color: var(--lime);
+}
+.cinemaHero .reelTag {
+  letter-spacing: 0.21em;
+  font:
+    700 12px/1.4 Arial,
+    sans-serif;
+  letter-spacing: 0.23em;
+}
+.cinemaHero .reelTag:before {
+  display: none;
+}
+.heroWatch i {
+  display: grid;
+  place-content: center;
+  background: black;
+  color: #fff;
+  width: 28px;
+  height: 28px;
+  border-radius: 100%;
+}
+.cinema .heroActions .heroWatch {
+  padding: 0 19px 0 10px;
+  min-height: 50px;
+  gap: 9px;
+  font-weight: 650;
+}
+.harborLink {
+  color: var(--lime);
+  min-height: 46px;
+  border-radius: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 16px;
+  background: #10100c88;
+  border: 1px solid #ffffff55;
+  backdrop-filter: blur(12px);
+  font-size: 15px;
+  white-space: nowrap;
+}
+.harborLink:hover {
+  background: #13130a;
+}
+.heroBase {
+  position: absolute;
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  left: var(--pad);
+  right: var(--pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.heroBase button:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  min-height: 44px;
+  color: #fff;
+}
+.heroBase i {
+  font: 17px Arial;
+  color: var(--lime);
+}
+.heroBase .filmMotion {
+  border-radius: 50%;
+  border: 1px solid #fff4;
+  min-height: 40px;
+  min-width: 40px;
+  padding: 0;
+}
+.harborChapter {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  opacity: var(--reveal);
+  transform: translateY(calc(24px * (1 - var(--reveal))));
+}
+.harborChapter > div {
+  width: calc((100% - var(--window)) / 2);
+  text-align: center;
+}
+.harborChapter small {
+  display: block;
+  font: 600 clamp(10px, 1vw, 14px) Arial;
+  letter-spacing: 0.22em;
+  color: #aaa9a4;
+  margin-bottom: 14px;
+}
+.harborChapter b {
+  font-size: clamp(19px, 2.2vw, 45px);
+  line-height: 1.46;
+  letter-spacing: -0.04em;
+}
+.harborChapter em {
+  color: var(--lime);
+  font-style: normal;
+}
+.phone.showcaseOpen:not(.belowHero) .dock {
+  visibility: hidden;
+}
+.phone .cinemaHero {
+  --window: min(61%, 30svh);
+  --height: 50%;
+}
+.phone .harborChapter {
+  flex-direction: column;
+}
+.phone .harborChapter > div {
+  height: 25%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.phone .harborChapter small {
+  margin-bottom: 8px;
+  font-size: 11px;
+}
+.phone .harborChapter b {
+  font-size: clamp(17px, 2.35svh, 24px);
+}
+.phone .heroInfo p {
+  font-size: 13px;
+  gap: 1.5em;
+}
+.phone .cinemaHero .reelTag {
+  font-size: 10px;
+}
+.phone .heroActions {
+  flex-wrap: wrap;
+}
+.phone .heroActions .harborLink {
+  font-size: 14px;
+  padding: 0 14px;
+}
+.phone .heroBase {
+  bottom: max(10px, calc(var(--foot) - 6px));
+}
+@media (max-width: 355px) {
+  .phone .heroActions .heroWatch {
+    font-size: 13px;
+    padding: 0 11px 0 7px;
+    gap: 5px;
+  }
+  .phone .heroActions .harborLink {
+    padding: 0 11px;
+    font-size: 13px;
+  }
+}
+@media (max-height: 490px), (prefers-reduced-motion: reduce) {
+  .harborIntro {
+    height: auto;
+  }
+  .cinemaHero {
+    position: relative;
+  }
+  .harborChapter {
+    display: none;
+  }
+}
+.themeGallery {
+  --w: min(70vw, 1040px);
+  --cardHeight: clamp(365px, 35vw, 560px);
+  --space: 10px;
+}
+.themeIndex {
+  display: flex;
+  gap: 8px;
+  position: relative;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-block: 20px;
+}
+.themeIndex button {
+  border-radius: 50px;
+  min-height: 40px;
+  white-space: nowrap;
+  border: 1px solid #ffffff30;
+  color: #bcbcbc;
+  padding: 0 18px;
+  font-size: 14px;
+}
+.themeIndex button[aria-pressed="true"] {
+  color: #0d0c0a;
+  background: #f1f0eb;
+  font-weight: 600;
+}
+.themeGallery .grid,
+.phone .themeGallery .grid {
+  display: flex;
+  gap: var(--space);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  margin: 0 calc(-1 * var(--pad));
+  padding-inline: calc((100% + 2 * var(--pad) - var(--w)) / 2);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.themeGallery .grid::-webkit-scrollbar,
+.themeIndex::-webkit-scrollbar {
+  display: none;
+}
+.themeGallery .entryCard {
+  flex: none;
+  width: var(--w);
+  height: var(--cardHeight);
+  aspect-ratio: auto;
+  scroll-snap-align: center;
+  border-radius: 12px;
+  opacity: 0.56;
+  transition:
+    opacity 0.32s,
+    border-radius 0.5s;
+  box-shadow: none;
+}
+.themeGallery .entryCard.currentTheme {
+  opacity: 1;
+  border-radius: 999px;
+}
+.themeGallery .entryCard:focus-visible {
+  outline-offset: -4px;
+}
+.themeGallery .entryCard::after {
+  background: linear-gradient(transparent 40%, #05050466 63%, #070604eb);
+}
+.themeGallery .entryCard img {
+  object-position: 50% 32%;
+  transition: transform 0.8s ease;
+}
+.themeGallery .entryCard.currentTheme:hover img {
+  transform: scale(1.04);
+}
+.themeGallery .entryCaption {
+  width: 100%;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  padding: 0 8% 6%;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.themeGallery .currentTheme .entryCaption {
+  opacity: 1;
+}
+.themeGallery .entryCaption strong {
+  font-size: clamp(24px, 2.4vw, 38px);
+  letter-spacing: -0.03em;
+}
+.themeGallery .entryCaption strong svg {
+  display: none;
+}
+.themeGallery .entryCaption small {
+  font-size: 15px;
+  color: #fff;
+}
+.themeGallery .entryCaption:before {
+  content: "互动体验";
+  font-size: 12px;
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+  color: #151600;
+  background: var(--lime);
+  border-radius: 28px;
+  font-weight: 600;
+  padding: 6px 12px;
+}
+.themeProgress {
+  height: 1px;
+  background: #fff3;
+  margin-top: 25px;
+}
+.themeProgress span {
+  height: 100%;
+  display: block;
+  background: var(--lime);
+  transition: transform 0.3s;
+}
+.themeSelection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  gap: 8px;
+}
+.themeSelection small {
+  font-size: 15px;
+  color: #cfcfcf;
+}
+.themeSelection a {
+  min-height: 44px;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.themeGallery .reelHint {
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+.phone .themeGallery {
+  --w: calc(var(--device) * 0.8);
+  --cardHeight: min(calc(var(--device) * 1.09), 51svh);
+  --space: 7px;
+}
+.phone .themeIndex {
+  gap: 6px;
+  padding-block: 17px;
+}
+.phone .themeIndex button {
+  font-size: 14px;
+  padding: 0 14px;
+}
+.phone .themeGallery .entryCaption {
+  padding-bottom: 15%;
+  gap: 3px;
+}
+.phone .themeGallery .entryCaption small {
+  font-size: 13px;
+}
+.phone .themeSelection a {
+  font-size: 13px;
+  padding: 0 13px;
+  gap: 6px;
+}
+.phone .themeSelection small {
+  font-size: 13px;
+}
+.phone .themeGallery .reelHint {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 9px 0 0;
+}
+.genreBand {
+  overflow: hidden;
+  border-top: 1px solid #fff2;
+  padding-block: 21px;
+}
+.genreBand div {
+  width: max-content;
+  white-space: nowrap;
+  font-size: clamp(17px, 2vw, 29px);
+  font-weight: 620;
+}
+.genreBand span:after {
+  content: "✦";
+  font-family: Arial;
+  color: var(--lime);
+  padding: 0 1.5em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .genreBand div {
+    transform: none !important;
+  }
+}
+
+.phone .harborScreen :is(video, img) {
+  object-position: 45% center;
+}
+.themeWindow {
+  position: relative;
+}
+.themePeek {
+  position: absolute;
+  top: 0;
+  width: calc((100% + 2 * var(--pad) - var(--w)) / 2 - var(--space));
+  height: 100%;
+  opacity: 0.56;
+  overflow: hidden;
+}
+.themePeek img {
+  height: 100%;
+  width: var(--w);
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 32%;
+}
+.themePeek.left {
+  left: calc(-1 * var(--pad));
+  border-radius: 0 12px 12px 0;
+}
+.themePeek.left img {
+  float: right;
+}
+.themePeek.right {
+  right: calc(-1 * var(--pad));
+  border-radius: 12px 0 0 12px;
+}
+@media (max-width: 355px) {
+  .phone .themeIndex button {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+}
