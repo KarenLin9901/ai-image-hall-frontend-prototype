@@ -1,0 +1,545 @@
+{
+  "capabilities": [
+    {
+      "title": "人物形象与镜头衔接",
+      "desc": "从工作环境切到人物近景，留意衣着、发型和人物神态如何在不同景别中保持连贯。",
+      "example": "person",
+      "video": ""
+    },
+    {
+      "title": "场景设计与空间还原",
+      "desc": "从街区轮廓到街边招牌，建筑、材质和光线共同交代故事发生的地点与年代。",
+      "example": "city",
+      "video": ""
+    },
+    {
+      "title": "动作与镜头调度",
+      "desc": "观察人物动作与镜头移动的配合，视角变化会让同一个动作呈现出不同的速度感。",
+      "example": "brand",
+      "video": ""
+    }
+  ],
+  "cases": [
+    {
+      "id": "brand",
+      "line": "hall",
+      "route": "/category/brand",
+      "title": "展开高光，定格非凡",
+      "scene": "品牌推广与主题传播",
+      "need": "品牌方希望观众体验新品，并愿意分享自己与产品同框的高光画面。",
+      "intro": "走上盛典红毯，在聚光灯下亮相。用子弹时间留下自己的高光时刻，让折叠屏新品自然进入画面。",
+      "cover": "assets/images/themes-v3/brand-star-1920.webp",
+      "video": "assets/videos/brand.mp4",
+      "poster": "assets/images/feed/brand.webp",
+      "hasExperience": true,
+      "shots": [
+        {
+          "title": "红毯亮相",
+          "desc": "人物从红毯尽头走向灯光，在标记处停步亮相。",
+          "note": "红毯上的人物走向定点，镜头设计图"
+        },
+        {
+          "title": "环绕定格",
+          "desc": "人物保持姿势，镜头绕其一周，周围闪光灯依次亮起。",
+          "note": "机位环绕中央人物一周，镜头设计图 · 360°"
+        },
+        {
+          "title": "人物与新品同框",
+          "desc": "定格落在人物与折叠屏新品的双主体构图，留出品牌宣传语位置。",
+          "note": "人物与展开的产品并列入画，镜头设计图"
+        }
+      ],
+      "result": {
+        "title": "让每个人，都拥有自己的明星时刻",
+        "brand": "品牌官方产品图、新品宣传语与品牌标识，由客户提供并确认使用范围。",
+        "prep": "参与者准备一张本人照片。品牌方确认产品素材、宣传语与活动视觉。"
+      },
+      "tiles": [
+        "高定礼服",
+        "优雅长裙",
+        "潮流西装",
+        "未来科技风",
+        "优雅回眸",
+        "侧身亮相",
+        "单手挥手",
+        "张开双臂"
+      ]
+    },
+    {
+      "id": "event",
+      "line": "hall",
+      "route": "/category/event",
+      "title": "动漫节 IP 奇幻之旅",
+      "scene": "活动互动与用户体验",
+      "need": "动漫节主办方希望观众能进入角色的世界，留下一段现场互动纪念。",
+      "intro": "从现实走进奇幻世界，与喜欢的动漫伙伴同框。在预设场景中，留下属于自己的冒险瞬间。",
+      "cover": "assets/images/guangdang/ref-5.png",
+      "video": "assets/videos/event.mp4",
+      "poster": "assets/images/feed/event.webp",
+      "hasExperience": true,
+      "shots": [
+        {
+          "title": "穿越次元",
+          "desc": "从现实场景进入预设的动漫世界。"
+        },
+        {
+          "title": "角色登场",
+          "desc": "与活动指定的动漫伙伴同框，成为故事的一部分。"
+        },
+        {
+          "title": "奇幻互动",
+          "desc": "把预先设计的冒险情节安排进相遇后的互动段落。"
+        },
+        {
+          "title": "专属定格",
+          "desc": "与动漫伙伴共同完成高光画面，留下奇幻记忆。"
+        }
+      ],
+      "result": {
+        "title": "每个人，都是自己故事里的主角",
+        "brand": "活动主题与 IP 呈现按项目确认。实际使用须有相应素材授权。",
+        "prep": "参与者准备一张本人照片。主办方确认主题与可使用的角色素材。"
+      },
+      "tiles": [
+        "星际领航员",
+        "森林守护者",
+        "古城探险家",
+        "空间站观景舱",
+        "星港起飞台",
+        "月光森林",
+        "古树秘境",
+        "城堡回廊",
+        "地下遗迹",
+        "一起探索未知世界",
+        "并肩寻找失落的宝藏"
+      ]
+    },
+    {
+      "id": "team",
+      "line": "hall",
+      "route": "/category/team",
+      "title": "平凡岗位，不凡的我",
+      "scene": "企业文化与员工关怀",
+      "need": "企业 HR 或工会希望在员工活动中呈现每个人的具体贡献。",
+      "intro": "从入职领到第一张工牌，到在岗位上做出成绩，用一支短片讲述员工和企业一起成长的经历。",
+      "cover": "assets/images/guangdang/ref-6.png",
+      "video": "assets/videos/team.mp4",
+      "poster": "assets/images/feed/team.webp",
+      "hasExperience": true,
+      "shots": [
+        {
+          "title": "入职第一天",
+          "desc": "从入职那年开始，第一次走进公司，领取工牌。"
+        },
+        {
+          "title": "走进岗位",
+          "desc": "镜头切到活动指定岗位的代表性工作场景。"
+        },
+        {
+          "title": "我的高光",
+          "desc": "重现与岗位相符的高光时刻，讲清楚员工做成了什么。"
+        },
+        {
+          "title": "企业寄语",
+          "desc": "以员工肖像、企业标识与致敬寄语收尾。"
+        }
+      ],
+      "result": {
+        "title": "每一个平凡的你，都是企业不可或缺的力量",
+        "brand": "企业标识、员工姓名及岗位、企业文化标语或关怀寄语，按活动配置确认。",
+        "prep": "参与者准备一张本人照片。企业方确认岗位场景、标识和关怀寄语。"
+      },
+      "tiles": [
+        "技术研发",
+        "市场营销",
+        "一线生产",
+        "客户服务",
+        "管理人员",
+        "攻克技术难题",
+        "带教研发新人",
+        "促成重要合作",
+        "策划品牌活动",
+        "改进生产工艺",
+        "守住产品质量关",
+        "解决客户难题",
+        "收到客户感谢信",
+        "带领团队完成项目",
+        "培养团队骨干"
+      ]
+    },
+    {
+      "id": "campus",
+      "line": "hall",
+      "route": "/category/campus",
+      "title": "我的青春毕业电影",
+      "scene": "校园与社群纪念",
+      "need": "学校希望每位毕业生都有一段带着个人校园记忆的毕业影像。",
+      "intro": "走过熟悉的校园，回看奋斗、友情与热烈青春。在毕业之前，给自己留下一部青春电影。",
+      "cover": "assets/images/guangdang/ref-7.png",
+      "video": "assets/videos/campus.mp4",
+      "poster": "assets/images/feed/campus.webp",
+      "hasExperience": true,
+      "shots": [
+        {
+          "title": "校园记忆",
+          "desc": "从熟悉的校园地点展开，回到熟悉的环境。"
+        },
+        {
+          "title": "青春故事",
+          "desc": "按毕业季主题，呈现奋斗时光、好友相伴或热烈青春。"
+        },
+        {
+          "title": "毕业时刻",
+          "desc": "最后一帧以字幕呈现学校提供的毕业寄语。"
+        }
+      ],
+      "result": {
+        "title": "青春不散场，未来皆可期",
+        "brand": "学校确认校园名称与毕业季标识。个人寄语作为片尾字幕。",
+        "prep": "参与者准备一张本人照片。学校确认校园地点、毕业主题与可使用的素材。"
+      },
+      "tiles": [
+        "教学楼",
+        "图书馆",
+        "操场",
+        "宿舍",
+        "食堂",
+        "校园林荫道",
+        "校园标志性建筑",
+        "图书馆备考",
+        "球场挥汗",
+        "宿舍夜谈",
+        "社团排练",
+        "与朋友漫步校园",
+        "青春不散场",
+        "愿我们前程似锦"
+      ]
+    },
+    {
+      "id": "person",
+      "line": "bespoke",
+      "route": "/category/person",
+      "title": "一位人物的职业故事",
+      "scene": "人物故事",
+      "need": "人物表彰、职业纪念与机构传播。",
+      "intro": "从真实经历与关键选择中找到主线，让职业价值与个人热爱被看见。",
+      "cover": "assets/images/guangdang/ref-8.png",
+      "video": "assets/videos/person.mp4",
+      "poster": "assets/images/feed/person.webp",
+      "hasExperience": false,
+      "caseUseTitle": "人物纪实，从真实资料开始。",
+      "materials": "人物经历、照片影像与访谈线索。确认用途与使用范围。",
+      "shots": [
+        {
+          "title": "认识这个人",
+          "desc": "从工作状态、工具或日常细节认识人物。"
+        },
+        {
+          "title": "看见关键选择",
+          "desc": "围绕一次转折或坚持，讲清选择的原因。"
+        },
+        {
+          "title": "理解行动与影响",
+          "desc": "用工作记录与同伴见证呈现具体贡献。"
+        },
+        {
+          "title": "留下继续向前的话",
+          "desc": "回到人物当下，以理解与寄语收束。"
+        }
+      ],
+      "result": {
+        "title": "让一段经历成为完整影片",
+        "brand": "制作范围、交付版本与使用范围按项目确认。",
+        "prep": ""
+      }
+    },
+    {
+      "id": "family",
+      "line": "bespoke",
+      "route": "/category/family",
+      "title": "一段跨代的家庭记忆",
+      "scene": "家庭或群体记忆",
+      "need": "家庭关怀、团聚纪念与家庭留存。",
+      "intro": "沿着老照片、家书与口述，把不同代际的经历连成家人可以共同观看的记忆。",
+      "cover": "assets/images/guangdang/ref-9.png",
+      "video": "assets/videos/family.mp4",
+      "poster": "assets/images/feed/family.webp",
+      "hasExperience": false,
+      "caseUseTitle": "家庭纪念，从真实资料开始。",
+      "materials": "老照片、家书与口述。核对人物关系、时间和观看范围。",
+      "shots": [
+        {
+          "title": "从一份熟悉的记忆开始",
+          "desc": "从照片、家书或一句话，找到共同的起点。"
+        },
+        {
+          "title": "把照片背后的生活讲清",
+          "desc": "讲清人物关系与照片背后的生活。"
+        },
+        {
+          "title": "连接彼此的陪伴",
+          "desc": "整理家人的回忆，看见陪伴与变化。"
+        },
+        {
+          "title": "把心意留给家人",
+          "desc": "以今天的讲述或寄语，把心意留给家人。"
+        }
+      ],
+      "result": {
+        "title": "让零散记忆成为共同的故事",
+        "brand": "照片、重现与成片示意分开说明，版本按需约定。",
+        "prep": ""
+      }
+    },
+    {
+      "id": "enterprise",
+      "line": "bespoke",
+      "route": "/category/enterprise",
+      "title": "企业周年记忆影片",
+      "scene": "企业故事",
+      "need": "企业周年、内部文化与品牌传播。",
+      "intro": "从创业历程、关键人物与重要项目中找到主线，把企业的共同记忆组织成完整故事。",
+      "cover": "assets/images/guangdang/ref-10.png",
+      "video": "assets/videos/enterprise.mp4",
+      "poster": "assets/images/feed/enterprise.webp",
+      "hasExperience": false,
+      "caseUseTitle": "企业周年，从真实资料开始。",
+      "materials": "企业档案、照片与人物访谈。核实发展节点、用途和使用范围。",
+      "shots": [
+        {
+          "title": "为什么出发",
+          "desc": "从企业起点与当时的问题，说明为何出发。"
+        },
+        {
+          "title": "怎样走过关键阶段",
+          "desc": "选取可核实的节点，解释变化的原因。"
+        },
+        {
+          "title": "谁把事情做成",
+          "desc": "用人物、团队与项目行动呈现共同努力。"
+        },
+        {
+          "title": "今天怎样继续",
+          "desc": "连接当下工作与已确认的未来方向。"
+        }
+      ],
+      "result": {
+        "title": "一部承载共同历程的企业影片",
+        "brand": "短版按项目约定。参考图不作为企业历史档案。",
+        "prep": ""
+      }
+    },
+    {
+      "id": "city",
+      "line": "bespoke",
+      "route": "/category/city",
+      "title": "一条街区的城市记忆",
+      "scene": "城市与历史",
+      "need": "城市文旅、地方文化传播与历史纪念。",
+      "intro": "从一条街区、一个地标或一段生活切入，让有依据的城市记忆与今天的观看者相遇。",
+      "cover": "assets/images/guangdang/ref-11.png",
+      "video": "assets/videos/city.mp4",
+      "poster": "assets/images/feed/city.webp",
+      "hasExperience": false,
+      "caseUseTitle": "城市文旅，从真实资料开始。",
+      "materials": "街区档案、历史照片与口述。核对年代、地点与可公开范围。",
+      "shots": [
+        {
+          "title": "走进这条街",
+          "desc": "从今天仍可辨认的街景或地标进入。"
+        },
+        {
+          "title": "看见曾经的生活",
+          "desc": "用可核实的档案与照片，看见曾经的生活。"
+        },
+        {
+          "title": "听见人的讲述",
+          "desc": "把口述与见证织进画面，让记忆有人的声音。"
+        },
+        {
+          "title": "留在今天的观看里",
+          "desc": "回到今天的街区，完成一次共同观看。"
+        }
+      ],
+      "result": {
+        "title": "让城市记忆可以被再次遇见",
+        "brand": "历史画面为参考示意，不作为档案原件。",
+        "prep": ""
+      }
+    }
+  ],
+  "hall": {
+    "title": "AI互动影像馆",
+    "subtitle": "让每一次参与，都生成专属影像。",
+    "flow": [
+      {
+        "t": "需求沟通",
+        "d": "了解客户品牌、活动主题、目标人群及传播需求。"
+      },
+      {
+        "t": "主题策划",
+        "d": "结合客户需求，确定影像创意、内容主题、视频叙事及互动玩法。"
+      },
+      {
+        "t": "模板制作",
+        "d": "完成视频素材、人物与场景设计、固定资产及AI生成流程的开发调试。"
+      },
+      {
+        "t": "上线部署",
+        "d": "为活动配置专属入口和体验码，现场或线上均可使用。"
+      },
+      {
+        "t": "活动运营与传播",
+        "d": "用户参与互动、生成专属视频，并通过社交平台分享传播，形成活动内容沉淀。"
+      }
+    ],
+    "highlights": [
+      {
+        "t": "主题创意定制",
+        "d": "根据品牌调性、活动主题和传播目标量身设计影像模板，让每一款产品都有专属创意，而不是简单套用通用模板。"
+      },
+      {
+        "t": "个性化影像生成",
+        "d": "参与者在活动开放的选项里搭配内容，上传本人正脸照，确认后按所选组合自动制作。"
+      },
+      {
+        "t": "低门槛互动体验",
+        "d": "在「我的」查看进度，制作完成后即可打开并保存作品。"
+      },
+      {
+        "t": "内容传播与品牌赋能",
+        "d": "将品牌信息、活动主题与用户参与体验相结合，让用户从内容观看者变为内容参与者和传播者，提升活动参与度与品牌传播效果。"
+      }
+    ]
+  },
+  "bespoke": {
+    "title": "AI定制影像馆",
+    "subtitle": "让真实的故事，成为值得珍藏的影像。",
+    "flow": [
+      {
+        "t": "需求沟通",
+        "d": "明确创作主题、人物对象、内容诉求及成片用途，确定影像创作方向。"
+      },
+      {
+        "t": "素材采集与故事梳理",
+        "d": "收集人物照片、视频、历史档案等素材，通过采访、资料整理，提炼故事主线。"
+      },
+      {
+        "t": "创意策划与脚本创作",
+        "d": "专业编导进行故事构思、叙事结构设计、画面规划及脚本撰写。"
+      },
+      {
+        "t": "AI影像制作",
+        "d": "开展人物形象设计、历史场景还原、AI画面生成及动态影像制作。"
+      },
+      {
+        "t": "专业后期与成片交付",
+        "d": "完成配音、配乐、剪辑、调色、特效包装等后期工作，输出专属精品影像成片。"
+      }
+    ],
+    "highlights": [
+      {
+        "t": "真实人物，真实故事",
+        "d": "以真实人物经历、人生记忆和情感故事为创作核心，通过前期采访、素材梳理与编导策划，提炼故事脉络，让人物经历成为有温度、有感染力的影像表达。"
+      },
+      {
+        "t": "真实场景，沉浸还原",
+        "d": "依托深圳广电集团媒资库的历史影像、照片及相关素材，结合AI场景重建技术，对历史建筑、街道风貌、时代环境等进行影像还原，让场景更贴近真实风貌，让珍贵记忆重新呈现在眼前。"
+      },
+      {
+        "t": "专业创作，精品交付",
+        "d": "由专业团队完成创意策划、故事编导、AI视觉制作与后期包装，以影视级制作标准打造完整成片，而非简单的素材拼接或模板化视频。"
+      }
+    ]
+  },
+  "directions": {
+    "hall": [
+      "品牌推广与主题传播",
+      "活动互动与用户体验",
+      "企业文化与员工关怀",
+      "校园与社群纪念"
+    ],
+    "bespoke": [
+      "人物故事",
+      "家庭或群体记忆",
+      "企业故事",
+      "城市与历史"
+    ],
+    "other": "尚未确定，想先了解"
+  },
+  "themes": [
+    {
+      "id": "shenzhen-belike",
+      "category": "brand",
+      "name": "我的深圳生活 belike",
+      "img": "assets/images/guangdang-v2/brand-1920.webp"
+    },
+    {
+      "id": "brand-0",
+      "category": "brand",
+      "name": "来了就是深圳人",
+      "img": "assets/images/themes-v3/shenzhen-arrival-1920.webp"
+    },
+    {
+      "id": "brand-1",
+      "category": "brand",
+      "name": "我为品牌代言",
+      "img": "assets/images/themes-v3/brand-star-1920.webp"
+    },
+    {
+      "id": "event-0",
+      "category": "event",
+      "name": "我的活动高光时刻",
+      "img": "assets/images/guangdang-v2/event-1920.webp"
+    },
+    {
+      "id": "event-1",
+      "category": "event",
+      "name": "专属节日影像",
+      "img": "assets/images/themes-v3/festival-1920.webp"
+    },
+    {
+      "id": "team-0",
+      "category": "team",
+      "name": "我的职场成长影像",
+      "img": "assets/images/guangdang-v2/craft-1920.webp"
+    },
+    {
+      "id": "team-1",
+      "category": "team",
+      "name": "我们团队的专属记忆",
+      "img": "assets/images/guangdang-v2/team-1920.webp"
+    },
+    {
+      "id": "campus-0",
+      "category": "campus",
+      "name": "我的毕业纪念影像",
+      "img": "assets/images/guangdang-v2/campus-1920.webp"
+    },
+    {
+      "id": "campus-1",
+      "category": "campus",
+      "name": "我们的校园记忆",
+      "img": "assets/images/themes-v3/campus-memory-1920.webp"
+    }
+  ],
+  "experienceCenter": {
+    "templates": [
+      {
+        "id": "city-hero",
+        "name": "城市里的主角",
+        "img": "assets/images/themes-v3/shenzhen-arrival-1920.webp"
+      },
+      {
+        "id": "brand-rec",
+        "name": "我的品牌推荐",
+        "img": "assets/images/editorial-20261029/brand-story-1920.webp"
+      },
+      {
+        "id": "grad",
+        "name": "我的毕业纪念",
+        "img": "assets/images/themes-v3/campus-memory-1920.webp"
+      }
+    ]
+  }
+}
