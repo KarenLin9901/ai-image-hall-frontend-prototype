@@ -1,0 +1,531 @@
+[hidden] {
+  display: none !important;
+}
+body.phone {
+  --dock: var(--foot);
+  --device: min(100vw, 620px);
+}
+body:not(.showcaseOpen) #header {
+  display: block !important;
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  background: #090a10f2;
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--line);
+}
+#header .innerNav {
+  position: relative;
+  transform: none;
+  left: 0;
+  margin: auto;
+  --mast: 72px;
+  --pad: max(5vw, (100vw - 1180px)/2);
+  width: 100%;
+}
+.phone #header .innerNav {
+  --mast: calc(58px + var(--topInset));
+  --pad: 16px;
+}
+.brandLockup .brand strong {
+  font:
+    600 17px/1.2 "Songti SC",
+    "STSong",
+    serif;
+  letter-spacing: 0.065em;
+  white-space: nowrap;
+}
+.phone .brandLockup .brand strong {
+  font-size: clamp(11px, 3.15vw, 15px);
+  letter-spacing: 0.02em;
+}
+.phone .cinemaNav .coverTools button,
+.phone .cinemaNav:not(.compact) .filmMenu {
+  width: clamp(35px, 10.2vw, 44px);
+}
+#filmNav {
+  max-height: calc(100dvh - var(--mast) - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.productJump,
+.productJump small,
+.savedCard small,
+.consult19 strong,
+.sceneStrip19,
+.roles19 button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.productJump {
+  gap: 18px;
+}
+.productJump small {
+  font-size: 14px;
+  font-weight: 500;
+  color: #bcbbff;
+  letter-spacing: 0;
+}
+.productJump:hover small {
+  color: white;
+}
+button:disabled,
+.entryCard[aria-disabled] {
+  cursor: default;
+}
+.themeIndex button:disabled,
+.fitChoice button:disabled,
+.fitTabs button:disabled {
+  opacity: 0.53;
+}
+.cinema .entryCard[aria-disabled] {
+  filter: saturate(0.45);
+  pointer-events: none;
+}
+.posterBar span,
+.themeSelection .soon {
+  color: #999aaa;
+  font-size: 14px;
+  align-self: center;
+}
+.customGallery .themeSelection .sampleAction,
+.customGallery .posterBar button {
+  background: var(--accent);
+  color: white;
+  border: none;
+}
+.cinemaFoot span {
+  font:
+    600 clamp(14px, 1.6vw, 24px) "Songti SC",
+    serif;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.sampleTools {
+  flex-wrap: wrap;
+}
+.scrub {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-basis: 100%;
+  font:
+    12px ui-monospace,
+    monospace;
+}
+.scrub input {
+  flex: 1;
+  min-width: 0;
+  appearance: none;
+  height: 32px;
+  background: linear-gradient(to right, #aaaaff var(--pct, 0%), #ffffff4a 0%)
+    center/100% 4px no-repeat;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  touch-action: none;
+}
+.scrub input::-webkit-slider-thumb {
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: white;
+}
+.playAgain {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 18px 21px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  background: #10101bb3;
+}
+.saveFilm[aria-pressed="true"] svg {
+  fill: #b59bff;
+  color: #b59bff;
+}
+.samplePlayer .sampleTools .filmPrimary {
+  display: flex;
+  width: auto;
+  white-space: nowrap;
+  padding: 0 16px;
+  gap: 4px;
+}
+.editorial {
+  width: min(1130px, 90%);
+  margin: 0 auto;
+  padding: 28px 0 88px;
+  color: white;
+}
+.editorial .back {
+  margin: 0 0 24px;
+}
+.editorial section + section {
+  margin-top: 48px;
+  padding-top: 36px;
+  border-top: 1px solid var(--line);
+}
+.aboutHero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  align-items: center;
+}
+.aboutHero img,
+.inspiration img,
+.savedCard img,
+.sceneStrip19 img {
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  border-radius: 14px;
+}
+.editorial h1 {
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin: 10px 0 16px;
+}
+.editorial h2 {
+  font-size: clamp(22px, 2.3vw, 30px);
+  margin: 0 0 24px;
+}
+.editorial i,
+.editorial li > b {
+  font:
+    500 15px ui-monospace,
+    monospace;
+  color: var(--gold);
+  margin-right: 14px;
+}
+.editorial h3 {
+  font-size: 18px;
+  line-height: 1.5;
+  margin: 0;
+}
+.editorial p {
+  font-size: 15px;
+  line-height: 1.85;
+  color: #b9bbce;
+  margin: 8px 0;
+}
+.highlights,
+.inspiration,
+.flow,
+#savedFilms {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.inspiration {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.inspiration img {
+  margin-bottom: 14px;
+  aspect-ratio: 5/4;
+  object-position: 50% 32%;
+}
+.highlights article,
+.flow li,
+.consult19 a:not(.back) {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(135deg, #1b1b32, #11121d);
+}
+.flow {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+  margin: 0 0 32px;
+}
+.flow li {
+  display: flex;
+}
+.flow li > b {
+  padding-top: 5px;
+}
+.editorial .row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.mineTabs {
+  display: flex;
+  gap: 28px;
+  border-bottom: 1px solid var(--line);
+  margin-top: 22px;
+}
+.mineTabs button {
+  padding: 14px 0;
+  border-bottom: 2px solid transparent;
+  color: #aaacbe;
+}
+.mineTabs button[aria-pressed="true"] {
+  border-color: var(--gold);
+  color: white;
+}
+#savedFilms {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 24px 0 36px;
+}
+#savedFilms article,
+.savedCard {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.savedCard {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+.savedCard img {
+  width: 36%;
+}
+.savedCard small {
+  display: flex;
+  color: var(--gold);
+  margin-top: 8px;
+}
+.saveFilm {
+  width: 44px;
+  height: 44px;
+}
+.empty19 {
+  grid-column: 1/-1;
+  text-align: center;
+  padding: 60px 0 16px;
+}
+.empty19 svg {
+  margin: 0 auto 12px;
+  color: var(--gold);
+}
+.library19 > .btn {
+  display: flex;
+  width: max-content;
+  margin: auto;
+}
+.consult19 a:not(.back) {
+  margin-top: 16px;
+  display: block;
+}
+.techniques {
+  margin-top: 32px;
+}
+.fitTabs {
+  scroll-margin-top: 80px;
+}
+.classics #fitOptions h3 {
+  margin: 22px 0 12px;
+  font-size: 16px;
+}
+.classics .fitChoice small {
+  display: block;
+  text-align: center;
+  color: #a4a6b4;
+  margin-top: 7px;
+}
+.sceneStrip19 {
+  width: 100%;
+  max-width: 510px;
+  text-align: left;
+  gap: 16px;
+}
+.sceneStrip19 img {
+  width: 30%;
+  max-height: 100px;
+}
+.sceneStrip19 span {
+  flex: 1;
+}
+.sceneStrip19 small {
+  display: block;
+  color: #acabba;
+  margin-top: 6px;
+}
+.roles19 {
+  display: flex;
+  gap: 10px;
+  margin: 24px 0 14px;
+}
+.roles19 button {
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  flex: 1;
+  min-height: 84px;
+  background: #181a28;
+  max-width: 250px;
+}
+.roles19 [aria-pressed="true"] {
+  border-color: var(--gold);
+  background: #342a62;
+}
+.classics #fitOptions > p {
+  color: #acadbc;
+  font-size: 13px;
+}
+@media (max-width: 900px) {
+  .aboutHero {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .aboutHero img {
+    aspect-ratio: 16/9;
+  }
+  .highlights,
+  .flow,
+  #savedFilms {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .inspiration {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 14px;
+  }
+  .editorial {
+    padding: 16px 0 calc(50px + env(safe-area-inset-bottom));
+  }
+  .editorial h3 {
+    font-size: 16px;
+  }
+  .editorial section + section {
+    margin-top: 28px;
+    padding-top: 24px;
+  }
+  .editorial p {
+    font-size: 14px;
+  }
+  .highlights article,
+  .flow li {
+    padding: 16px;
+  }
+  .productJump {
+    gap: 10px;
+  }
+  .productJump small {
+    font-size: 12px;
+    gap: 3px;
+  }
+  .cinemaFoot span {
+    font-size: 13px;
+  }
+}
+@media (max-width: 400px) {
+  .samplePlayer .sampleTools {
+    gap: 1px;
+    padding-inline: 10px;
+  }
+  .samplePlayer .sampleTools button {
+    width: 37px;
+  }
+  .samplePlayer .sampleTools .filmPrimary {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+  .phone .cinema {
+    --pad: 14px;
+  }
+  .phone .brandLockup .brand {
+    gap: 5px;
+  }
+  .phone .cinemaFoot {
+    gap: 6px;
+  }
+  .phone .cinemaFoot span {
+    font-size: 12px;
+  }
+  .roles19 button {
+    font-size: 14px;
+  }
+}
+
+.customGallery .posterBar button {
+  padding: 0 20px;
+  border-radius: 30px;
+  background: #23243b;
+  border: 1px solid #bbbaff38;
+}
+.customGallery .posterBar button:hover {
+  background: var(--accent);
+}
+.customGallery .posterBar button svg {
+  color: #dfdfff;
+}
+.phone .customGallery .filmTitle {
+  width: 100%;
+}
+.phone .customGallery .filmTitle strong {
+  font-size: clamp(19px, 5.55vw, 26px);
+}
+@media (min-width: 901px) {
+  .flow li:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+  }
+}
+.highlights.hall {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 700px) {
+  .highlights.hall {
+    grid-template-columns: 1fr;
+  }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .compact .floatNav {
+    left: 60%;
+    gap: 16px;
+  }
+  .brandLockup .brand strong {
+    font-size: 14px;
+  }
+}
+.sceneGrid .fitChoice:first-child img {
+  object-position: 24% center;
+}
+.sceneGrid .fitChoice .choiceArt {
+  aspect-ratio: 1.06;
+}
+.fitTabs button[aria-pressed="true"] span {
+  color: #343056;
+}
+.fitChoice:has([aria-pressed="true"]) {
+  background: #242144;
+}
+body .portraitFlow {
+  --gold: #b8b5ff;
+}
+.portraitFlow .pickNav b,
+.portraitFlow .pickReview a,
+.portraitFlow .photoTools label,
+.portraitFlow .photoTools button {
+  color: #c2bcff !important;
+}
+.portraitFlow .faceGuide {
+  filter: hue-rotate(196deg);
+}
+body:not(.ops) .portraitFlow .submitArea button.btn.primary {
+  background: var(--accent);
+  color: white;
+}
+.posterSlot:has([aria-disabled]):hover .entryCard {
+  transform: none;
+  box-shadow: none !important;
+}
+.cinema .themeIndex button:disabled {
+  color: #a8aabd;
+  opacity: 0.72;
+}
+
+body:not(.phone) .editorial .reelTag {
+  display: flex;
+}
