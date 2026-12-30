@@ -1,0 +1,192 @@
+import { nextAction } from "./photo.js";
+import { playSample } from "./player.js";
+import {
+  $,
+  all,
+  app,
+  choiceArt,
+  esc as e,
+  icon,
+  modal,
+  revealChoices,
+  sampleUrl,
+  dialog,
+} from "./ui.js";
+
+export const fittingGroups = ["服装", "模特动作", "场景元素"];
+// The stored recipe order is garment, action, location.
+export const fittingOrder = [0, 2, 1];
+const field = ["服装", "动作", "场地"];
+export const isFitting = (t) =>
+  t.theme === "brand" &&
+  t.groups?.length === 3 &&
+  fittingGroups.every((name, i) => t.groups[i] === name);
+
+export function fittingRoom({
+  boot,
+  catalog,
+  t,
+  draft,
+  remember,
+  cover,
+  returnLink,
+}) {
+  const { groups, variants } = t;
+  const selected = groups.map((_, i) => draft.values?.[i] || null);
+  const options = groups.map((_, i) => [
+    ...new Set(variants.map((v) => v.labels[i])),
+  ]);
+  const artwork = (i, value) => choiceArt(catalog, t, i, value, cover);
+  const videoPath = (v) => sampleUrl(t, v.id);
+  const samples = variants.filter((v) => v.sampleSeconds);
+  const match = () =>
+    variants.find((v) => selected.every((value, i) => v.labels[i] === value));
+  const missing = () => fittingOrder.find((i) => !selected[i]);
+  let current = missing() ?? 3;
+  app.innerHTML = `<div class="wrap page runway fitting">
+ <div class="pickNav">${returnLink}<small><b>01 选择内容</b>　/　02 <span class="nextStep">确认选择</span></small></div>
+ <div class="fitPanel">
+ <header><h1>${e(t.title)}</h1>${samples.length ? `<button type="button" id="fitFilms">${icon("play", 13)} 全部样片</button>` : ""}</header>
+ <p>${e(t.intro)}</p>
+ <div class="fitTabs" role="group" aria-label="选择搭配项目"></div>
+ <div class="submitArea"><div id="fitStatus" aria-live="polite"></div><button id="nextPhoto" class="btn primary"></button></div>
+ </div>
+ <div class="fitCatalog">
+ <div class="fitHead"><h2 id="fitTitle" aria-live="polite"></h2><button type="button" id="clearFit">重新选择</button></div>
+ <div id="fitOptions" role="group" aria-labelledby="fitTitle"></div>
+ </div>
+ </div>`;
+  const tabs = $(".fitTabs"),
+    grid = $("#fitOptions"),
+    reset = $("#clearFit"),
+    status = $("#fitStatus"),
+    next = $("#nextPhoto");
+  function switchTab(i) {
+    current = i;
+    paint();
+    revealChoices();
+  }
+  function gallery() {
+    modal(`<section class="fitGallery" aria-label="全部样片"><h2>全部样片</h2>
+  ${samples
+    .map(
+      (v, i) => `<div class="fitFilm">
+   <button type="button" data-movie="${i}" aria-label="播放${e(fittingOrder.map((j) => v.labels[j]).join("、"))}">${artwork(1, v.labels[1])}<i>${icon("play", 14)}</i></button>
+   <button type="button" data-movie="${i}"><b>${e(v.labels[0])} · ${e(v.labels[2])}</b><small>${e(v.labels[1])}　${Math.round(v.sampleSeconds)} 秒</small></button>
+   <button type="button" data-outfit="${i}">用这套</button>
+  </div>`,
+    )
+    .join("")}</section>`);
+    all("[data-movie]", dialog).forEach(
+      (b) =>
+        (b.onclick = () => {
+          const scroll = $(".fitGallery", dialog).scrollTop;
+          const v = samples[Number(b.dataset.movie)];
+          playSample(
+            {
+              id: v.id,
+              title: fittingOrder.map((k) => v.labels[k]).join(" · "),
+              video: videoPath(v),
+            },
+            {
+              apply: () => apply(v),
+              back: () => {
+                gallery();
+                $(".fitGallery", dialog).scrollTop = scroll;
+              },
+            },
+          );
+        }),
+    );
+    all("[data-outfit]", dialog).forEach(
+      (b) => (b.onclick = () => apply(samples[Number(b.dataset.outfit)])),
+    );
+  }
+  function apply(v) {
+    dialog.close();
+    selected.splice(0, 3, ...v.labels);
+    switchTab(3);
+  }
+  if (samples.length) $("#fitFilms").onclick = gallery;
+  reset.onclick = () => {
+    delete draft.file;
+    selected.fill(null);
+    switchTab(0);
+  };
+  function paintTabs() {
+    tabs.innerHTML = fittingOrder
+      .map(
+        (
+          i,
+          position,
+        ) => `<button type="button" data-fit-tab="${i}" aria-pressed="${current === i}">
+  <b>${selected[i] ? icon("ok", 14) : `0${position + 1}`} ${field[i]}</b><span>${e(selected[i] || "待选择")}</span></button>`,
+      )
+      .join("");
+    all("button", tabs).forEach(
+      (b) => (b.onclick = () => switchTab(Number(b.dataset.fitTab))),
+    );
+    reset.disabled = !selected.some(Boolean);
+  }
+  function option(value) {
+    const checked = selected[current] === value;
+    const v = current === 1 && samples.find((x) => x.labels[1] === value);
+    return `<div class="fitChoice">
+   <button type="button" data-value="${e(value)}" aria-pressed="${checked}">
+    ${artwork(current, value)}<span class="fitCaption">${e(value)}</span>
+    ${checked ? `<i>${icon("ok", 15)}</i>` : ""}
+   </button>
+   ${v ? `<button class="fitPlay" type="button" aria-label="播放${e(value)}动作参考" data-play="${e(videoPath(v))}">${icon("play", 12)} 动作参考</button>` : ""}
+   </div>`;
+  }
+
+  function showResult() {
+    $("#fitTitle").textContent = "确认搭配";
+    grid.innerHTML = `<div class="lookCards">${fittingOrder.map(i =>
+      `<button type="button" data-edit="${i}" aria-label="更换${field[i]}，当前${e(selected[i])}">
+       ${artwork(i,selected[i])}<strong>${e(selected[i])}</strong>
+       <small>${icon("edit",14)} 换${field[i]}</small></button>`).join("")}</div>`;
+    all("[data-edit]", grid).forEach(b => b.onclick = () => switchTab(Number(b.dataset.edit)));
+  }
+  function paint() {
+    paintTabs();
+    $(".pickNav .nextStep").textContent="确认选择";
+    const choice = match(),
+      count = selected.filter(Boolean).length;
+    const complete = count === 3;
+    const looking = current === 3;
+    if (looking) showResult();
+    else {
+      const choices = options[current];
+      $("#fitTitle").textContent =
+        `选择${field[current]} · ${choices.length}${current === 0 ? " 套" : current === 1 ? " 种" : " 个"}`;
+      grid.innerHTML = `<div class="fitGrid" data-kind="${current}">${choices.map(option).join("")}</div>`;
+      all("[data-value]", grid).forEach(
+        (b) =>
+          (b.onclick = () => {
+            selected[current] = b.dataset.value;
+            switchTab(missing() ?? 3);
+          }),
+      );
+    }
+    remember({ ...draft, values: [...selected], variant: choice?.id });
+    next.disabled = false;
+    if (!complete) {
+      status.textContent = `已选 ${count} / 3 项`;
+      const index = selected[current] ? missing() : current;
+      next.disabled = index === current;
+      next.textContent = `请选择${field[index]}`;
+      next.onclick = () => switchTab(index);
+    } else if (!looking) {
+      status.textContent = "已选 3 / 3 项";
+      next.textContent = "返回搭配";
+      next.onclick = () => switchTab(3);
+    } else {
+      status.innerHTML = choice?.sampleSeconds
+        ? `<button type="button" data-play="${e(videoPath(choice))}">${icon("play", 15)} 看样片 · ${Math.round(choice.sampleSeconds)} 秒</button>`
+        : "已选 3 / 3 项";
+      nextAction(boot, choice, "make/" + t.id + "?step=photo", "查看搭配");
+    }
+  }
+  paint();
+}

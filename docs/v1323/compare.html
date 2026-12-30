@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+    <title>咣当 · 双端交互预览</title>
+    <style>
+      * {box-sizing:border-box}
+      body {margin:0 auto; color:#f7f8ff; background:#10111c; max-width:2080px; padding:clamp(16px,3vw,56px); font:14px/1.5 system-ui,sans-serif}
+      header,nav,h2 {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+      header {justify-content:space-between;gap:18px;margin-bottom:26px}
+      h1,h2 {margin:0;font-weight:550}
+      h1 {font-size:19px;letter-spacing:.04em}
+      h2 {font-size:15px;margin-bottom:12px}
+      h2 span {font:12px ui-monospace,monospace;color:#a5a8ca}
+      button,a {background:transparent;border:1px solid #ffffff30;border-radius:24px;color:inherit;font:inherit;padding:9px 16px;cursor:pointer;text-decoration:none}
+      button[aria-pressed=true],button:hover,a:hover {background:#534dce}
+      main {display:grid;grid-template-columns:minmax(0,3.6fr) minmax(260px,1fr);gap:2.4vw}
+      main div {overflow:hidden;border-radius:16px;box-shadow:0 0 0 1px #ffffff25;background:#080911}
+      iframe {display:block;border:0;transform-origin:top left}
+      footer {margin-top:24px;color:#b9bad3;font-size:13px;line-height:1.8}
+      @media(max-width:900px){main{display:flex;flex-direction:column-reverse;gap:24px}section:last-child{width:min(100%,390px);margin:auto}button,a{padding:8px 11px}}
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>咣当 · 双端交互预览</h1>
+      <nav aria-label="同步切换预览页面">
+        <button data-route="experience?section=top" aria-pressed="true">首页</button>
+        <button data-route="experience?section=themes">互动样片</button>
+        <button data-route="experience?section=custom">高定样片</button>
+        <button data-route="experience?theme=event">穿越经典</button>
+        <button data-route="experience?theme=brand">红毯之夜</button>
+        <button data-route="experience?section=contact">合作咨询</button>
+      </nav>
+      <a href="./" target="_blank" rel="noopener">单独打开 ↗</a>
+    </header>
+    <main>
+      <section><h2>电脑端 <span>1440 × 900</span></h2><div><iframe title="电脑端" width="1440" height="900" src="./"></iframe></div></section>
+      <section><h2>手机端 <span>390 × 844</span></h2><div><iframe title="手机端" width="390" height="844" src="./"></iframe></div></section>
+    </main>
+    <footer>顶部按钮同步切换两个画面。进入画面后可分别点击、滚动和播放。手机端按屏幕尺寸模拟，拍照与微信内播放请在真机查看。</footer>
+    <script src="./compare.js"></script>
+  </body>
+</html>
